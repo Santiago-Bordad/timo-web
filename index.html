@@ -1,0 +1,566 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Timo Vivienda</title>
+<meta name="description" content="El negocio de la vivienda, explicado por Timo: calculadora de hipoteca, alquilar o comprar, guías, noticias y datos con fuente.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: herramienta de dinero, sobria y clara
+   IDEA el traje de Timo: carbón, camisa blanca, corbata azul, el botón rojo del control como único acento
+   PICTURE el gráfico de amortización en vivo (capital vs. interés por año) y Timo en el encabezado
+   COLOUR carbón #24282d, blanco, azul corbata #1f5fd6, rojo botón #e53935
+   TYPE Inter Tight 700/800 títulos + Inter texto
+   LAYOUT encabezado carbón con título y Timo; calculadoras con entradas a la izquierda y resultado a la derecha; en celular se apila */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#15181b);--ink:light-dark(#16191c,#eceef0);--muted:light-dark(#555c64,#a6adb5);
+--panel:light-dark(#f3f5f7,#1e2226);--line:light-dark(#dde1e5,#30363c);
+--coal:#24282d;--coal2:#2f343a;--blue:light-dark(#1f5fd6,#5b8ff0);--blueSoft:light-dark(#dbe6fb,#22345a);
+--red:#e53935;--redInk:light-dark(#c62828,#ff6b66)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,system-ui,sans-serif;letter-spacing:-.02em;line-height:1.1;margin:0 0 .5em}
+h2{font-size:clamp(28px,4vw,40px)}
+h3{font-size:20px;margin-top:1.4em}
+a{color:var(--blue)}
+p{margin:0 0 1em;max-width:70ch}
+.band{padding-block:clamp(32px,5vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+.alt{background:var(--panel)}
+.lead{font-size:18px;color:var(--muted)}
+/* nav */
+header.top{position:sticky;top:0;z-index:10;background:var(--coal);color:#fff;border-bottom:3px solid var(--blue)}
+header.top{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+header.top .wrap{display:flex;align-items:center;gap:18px;padding:10px 0}
+.brand{font:800 18px "Inter Tight",sans-serif;color:#fff;text-decoration:none;white-space:nowrap;display:flex;align-items:center;gap:8px}
+.brand i{width:12px;height:12px;border-radius:50%;background:var(--red);display:inline-block}
+nav.links{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;flex:1}
+nav.links a{flex:none;color:#d9dde2;text-decoration:none;font-size:14px;padding:8px 10px;border-radius:6px;white-space:nowrap}
+nav.links a:hover,nav.links a:focus-visible{background:var(--coal2);color:#fff}
+/* hero */
+.hero{background:var(--coal);color:#fff}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:32px;align-items:center}
+.hero h1{font-size:clamp(36px,5.4vw,60px);font-weight:800;color:#fff}
+.hero p{color:#c9ced4;font-size:18px}
+.hero ul{color:#c9ced4;padding-left:20px;margin:0 0 24px}
+.timo{width:auto;max-width:100%;max-height:500px;justify-self:center;filter:drop-shadow(0 18px 18px rgba(0,0,0,.35))}
+.pose{flex:none;width:90px;height:auto;align-self:flex-end;margin:-8px 0 -20px}
+.legal{display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px;align-items:start}
+.legal .pose{margin:0}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:12px 22px;border-radius:999px;font-weight:600;text-decoration:none;font-size:17px;border:2px solid transparent}
+.btn.red{background:var(--red);color:#fff}
+.btn.red:hover{background:#c62828}
+.btn.ghost{border-color:#fff;color:#fff}
+.btn.ghost:hover{background:#fff;color:var(--coal)}
+.btn.blue{background:var(--blue);color:#fff}
+.play{width:0;height:0;border-left:11px solid #fff;border-top:7px solid transparent;border-bottom:7px solid transparent}
+/* cta */
+.cta{margin-top:32px;display:flex;flex-wrap:wrap;align-items:center;gap:16px 24px;padding:20px 24px;border-radius:14px;background:var(--coal);color:#fff}
+.cta p{margin:0;flex:1 1 260px;color:#dfe3e7}
+.cta .btn.ghost{min-height:44px;padding:10px 18px;font-size:16px}
+.cta .btn.red{min-height:44px;padding:10px 18px;font-size:16px}
+/* calculators */
+.calc{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:28px;align-items:start}
+.inputs{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;display:grid;gap:14px}
+.alt .inputs{background:var(--bg)}
+label{display:grid;gap:4px;font-size:14px;font-weight:500;color:var(--muted)}
+input,select{font:16px Inter,system-ui,sans-serif;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:100%}
+input:focus,select:focus{outline:2px solid var(--blue);outline-offset:1px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.seg{display:flex;border:1px solid var(--line);border-radius:999px;padding:3px;background:var(--bg)}
+.seg button{flex:1;border:0;background:none;padding:9px 10px;border-radius:999px;font:600 14px Inter,sans-serif;color:var(--muted);cursor:pointer;min-height:40px}
+.seg button[aria-pressed=true]{background:var(--blue);color:#fff}
+.note{font-size:14px;color:var(--muted)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:12px;margin-bottom:18px}
+.kpi{border-top:3px solid var(--line);padding-top:8px}
+.kpi.main{border-color:var(--red)}
+.kpi span{display:block;font-size:14px;color:var(--muted)}
+.kpi b{font:700 clamp(22px,3vw,30px) "Inter Tight",sans-serif;white-space:nowrap;font-variant-numeric:tabular-nums}
+.fig{position:relative;height:280px;margin:8px 0 4px}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font:13px Inter,sans-serif;fill:var(--muted)}
+.legend{display:flex;gap:18px;font-size:14px;color:var(--muted);flex-wrap:wrap}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:10px;margin-top:12px;max-height:420px}
+table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{padding:8px 10px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+th{position:sticky;top:0;background:var(--panel);font-weight:600;color:var(--muted)}
+th:first-child,td:first-child{text-align:left}
+details summary{cursor:pointer;font-weight:600;margin-top:14px;color:var(--blue)}
+.explain{background:var(--blueSoft);border-radius:12px;padding:16px 18px;margin-top:18px}
+.explain p{margin:0 0 .6em}
+.explain p:last-child{margin:0}
+.verdict{font:700 clamp(20px,2.6vw,26px) "Inter Tight",sans-serif;margin:0 0 14px}
+.duo{display:grid;gap:10px;margin:10px 0 6px}
+.duo .bar{display:grid;grid-template-columns:7.5em minmax(0,1fr) auto;gap:10px;align-items:center;font-size:15px}
+.duo .track{height:26px;background:var(--panel);border-radius:6px;overflow:hidden}
+.duo .fill{height:100%;border-radius:6px}
+.duo b{font-variant-numeric:tabular-nums;white-space:nowrap}
+/* guides */
+.guides{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.guide{border:1px solid var(--line);border-radius:14px;padding:22px;background:var(--bg)}
+.guide h3{margin-top:0}
+.guide ol,.guide ul{padding-left:20px;margin:0 0 1em}
+.guide li{margin-bottom:6px}
+.src{font-size:14px;color:var(--muted);border-top:1px solid var(--line);padding-top:10px;margin-top:6px}
+.src a{overflow-wrap:anywhere}
+/* news */
+.news{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px}
+.item{padding:16px 0;border-bottom:1px solid var(--line)}
+.item .meta{display:flex;gap:10px;flex-wrap:wrap;font-size:14px;color:var(--muted);margin-bottom:4px}
+.tag{font-weight:600;color:var(--blue)}
+.item h3{font-size:18px;margin:0 0 6px}
+.item p{margin:0 0 6px;font-size:15px}
+.item a{font-size:14px}
+/* data */
+.data{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.card{border:1px solid var(--line);border-radius:14px;padding:20px;background:var(--bg)}
+.card h3{margin:0 0 4px;font-size:18px}
+.big{font:800 clamp(32px,4vw,44px) "Inter Tight",sans-serif;color:var(--ink);margin:6px 0 2px;white-space:nowrap}
+.hb{display:grid;gap:7px;margin:10px 0}
+.hb div{display:grid;grid-template-columns:9em minmax(0,1fr) 5.2em;gap:8px;align-items:center;font-size:14px}
+.hb .t{height:16px;background:var(--panel);border-radius:4px;overflow:hidden}
+.hb .f{height:100%;background:var(--blue);border-radius:4px}
+.hb .f.hi{background:var(--red)}
+.hb em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.card .src{margin-top:10px}
+footer{background:var(--coal);color:#c9ced4;font-size:15px}
+footer a{color:#fff;overflow-wrap:anywhere}
+footer h2{color:#fff;font-size:24px}
+@media(max-width:860px){
+.hero .wrap{grid-template-columns:1fr}
+.timo{max-height:260px;order:-1}
+.calc{grid-template-columns:1fr}
+.guides,.news,.data{grid-template-columns:1fr}
+}
+@media(max-width:600px){
+.brand span{display:none}
+table{font-size:13px}th,td{padding:6px 6px}
+.hb div{grid-template-columns:7em minmax(0,1fr) 4.6em}
+.duo .bar{grid-template-columns:6em minmax(0,1fr) auto}
+.cta .pose{width:64px;margin-bottom:-20px}
+.legal{grid-template-columns:1fr}.legal .pose{width:64px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="top">
+ <div class="wrap">
+  <a class="brand" href="#inicio"><i></i>Timo<span>&nbsp;Vivienda</span></a>
+  <nav class="links" aria-label="Secciones">
+   <a href="#hipoteca">Hipoteca</a><a href="#alquilar-o-comprar">Alquilar o comprar</a><a href="#guias">Guías</a><a href="#noticias">Noticias</a><a href="#datos">Datos</a><a href="#aviso">Aviso legal</a>
+  </nav>
+ </div>
+</header>
+
+<section class="hero band" id="inicio">
+ <div class="wrap">
+  <div>
+   <h1>El negocio de la vivienda, explicado por Timo</h1>
+   <p>Timo explica en videos cortos y animados cómo funciona todo lo que rodea a una casa: hipotecas, alquileres, fideicomisos, inversión inmobiliaria y por qué los precios suben o bajan. Para todo el público hispano, sin vueltas y sin vender nada.</p>
+   <ul>
+    <li>Calcula tu cuota de hipoteca y mira cuánto se va en intereses.</li>
+    <li>Compara alquilar contra comprar con tus propios números.</li>
+    <li>Lee guías simples, noticias de la semana y datos con su fuente.</li>
+   </ul>
+   <div class="btns">
+    <a class="btn red" href="https://www.youtube.com/channel/UCHcISerlF9ULzIUN2ap3bew"><span class="play"></span>Ver el canal en YouTube</a>
+    <a class="btn ghost" href="https://www.youtube.com/channel/UCHcISerlF9ULzIUN2ap3bew?sub_confirmation=1">Suscribite</a>
+   </div>
+  </div>
+  <img class="timo" src="img/P047_Control_como_presentador.webp" alt="Timo con su control remoto, listo para explicar" width="360" height="640">
+ </div>
+</section>
+
+<!-- HIPOTECA -->
+<section class="band" id="hipoteca">
+ <div class="wrap">
+  <h2>Calculadora de hipoteca</h2>
+  <p class="lead">Sistema francés: pagas la misma cuota todos los meses, pero al principio casi todo es interés y al final casi todo es capital.</p>
+  <div class="calc">
+   <form class="inputs" id="fH" autocomplete="off">
+    <div class="seg" role="group" aria-label="Moneda del préstamo">
+     <button type="button" id="mNom" aria-pressed="true">En moneda (fija)</button>
+     <button type="button" id="mIdx" aria-pressed="false">En UI / UVA</button>
+    </div>
+    <label>Monto del préstamo<input id="hP" type="number" min="0" step="1000" value="100000" inputmode="decimal"></label>
+    <div class="row2">
+     <label>Tasa anual (%)<input id="hT" type="number" min="0" max="60" step="0.01" value="5" inputmode="decimal"></label>
+     <label>Plazo (años)<input id="hN" type="number" min="1" max="40" step="1" value="20" inputmode="numeric"></label>
+    </div>
+    <label>Símbolo de moneda<select id="hS"><option>$</option><option>US$</option><option>€</option><option>MXN</option></select></label>
+    <div id="idxBox" hidden>
+     <div class="row2">
+      <label>Inflación anual supuesta (%)<input id="hI" type="number" min="-10" max="200" step="0.1" value="5" inputmode="decimal"></label>
+      <label>Valor de la unidad hoy<input id="hU" type="number" min="0.0001" step="0.0001" value="1" inputmode="decimal"></label>
+     </div>
+     <p class="note" style="margin:8px 0 0">En UI o UVA la tasa es "real" (más baja) y la deuda sube con la inflación. Pon el valor de hoy de la UI (Uruguay) o la UVA (Argentina) si quieres ver la deuda en unidades; para la cuota en moneda no cambia nada.</p>
+    </div>
+    <p class="note" style="margin:0">Ejemplo de prueba: 100.000 al 5% a 20 años da una cuota de 659,96.</p>
+   </form>
+   <div>
+    <div class="kpis" id="hK"></div>
+    <div class="fig" id="hFig" aria-label="Gráfico de capital e interés pagados por año"></div>
+    <div class="legend"><span><i style="background:var(--blue)"></i>Capital (lo que devuelves)</span><span><i style="background:var(--red)"></i>Interés (lo que cobra el banco)</span></div>
+    <div class="explain" id="hX"></div>
+    <details><summary>Ver tabla de amortización</summary>
+     <div class="seg" role="group" aria-label="Detalle de la tabla" style="max-width:280px;margin-top:10px"><button type="button" id="tA" aria-pressed="true">Por año</button><button type="button" id="tM" aria-pressed="false">Por mes</button></div>
+     <div class="scroll"><table id="hTab"></table></div>
+    </details>
+   </div>
+  </div>
+  <div class="cta"><img class="pose" src="img/P073_Con_una_calculadora.webp" alt="Timo con una calculadora" width="90" height="160" loading="lazy"><p>Timo explica en un video animado cómo funciona una hipoteca y por qué los primeros años pagas casi todo interés.</p><a class="btn red" href="https://www.youtube.com/channel/UCHcISerlF9ULzIUN2ap3bew/videos"><span class="play"></span>Ver el video en el canal</a><a class="btn ghost" href="https://www.youtube.com/channel/UCHcISerlF9ULzIUN2ap3bew?sub_confirmation=1">Suscribite</a></div>
+ </div>
+</section>
+
+<!-- ALQUILAR O COMPRAR -->
+<section class="band alt" id="alquilar-o-comprar">
+ <div class="wrap">
+  <h2>¿Alquilar o comprar?</h2>
+  <p class="lead">Compara cuánto patrimonio tendrías después de N años en cada caso. Quien paga menos cada mes invierte la diferencia, así la comparación es justa.</p>
+  <div class="calc">
+   <form class="inputs" id="fR" autocomplete="off">
+    <div class="row2">
+     <label>Precio de la vivienda<input id="rPrecio" type="number" min="0" step="1000" value="150000"></label>
+     <label>Alquiler mensual hoy<input id="rAlq" type="number" min="0" step="10" value="650"></label>
+    </div>
+    <div class="row2">
+     <label>Ahorro inicial (% del precio)<input id="rEnt" type="number" min="0" max="100" step="1" value="20"></label>
+     <label>Gastos de compra (%)<input id="rGc" type="number" min="0" max="30" step="0.5" value="7"></label>
+    </div>
+    <div class="row2">
+     <label>Tasa hipoteca anual (%)<input id="rTasa" type="number" min="0" max="60" step="0.1" value="5"></label>
+     <label>Plazo hipoteca (años)<input id="rPlazo" type="number" min="1" max="40" step="1" value="25"></label>
+    </div>
+    <div class="row2">
+     <label>Suba anual del alquiler (%)<input id="rSa" type="number" min="-20" max="100" step="0.1" value="3"></label>
+     <label>Suba anual de la vivienda (%)<input id="rSv" type="number" min="-20" max="100" step="0.1" value="3"></label>
+    </div>
+    <div class="row2">
+     <label>Gastos del dueño por año (% del valor)<input id="rGp" type="number" min="0" max="10" step="0.1" value="1.5"></label>
+     <label>Rendimiento de lo invertido (%)<input id="rRend" type="number" min="-20" max="100" step="0.1" value="4"></label>
+    </div>
+    <label>Comparar a (años)<input id="rAnios" type="number" min="1" max="40" step="1" value="10"></label>
+    <p class="note" style="margin:0">Gastos del dueño: impuestos, mantenimiento, seguro y gastos comunes que el inquilino no paga. Todo en la misma moneda y en valores de hoy.</p>
+   </form>
+   <div>
+    <p class="verdict" id="rV"></p>
+    <div class="duo" id="rDuo"></div>
+    <div class="kpis" id="rK"></div>
+    <div class="explain" id="rX"></div>
+   </div>
+  </div>
+  <div class="cta"><img class="pose" src="img/P057_Balanza_con_las_manos.webp" alt="Timo comparando con una balanza" width="90" height="160" loading="lazy"><p>¿Conviene alquilar o comprar? Depende de los números, y Timo lo explica con ejemplos reales en el canal.</p><a class="btn red" href="https://www.youtube.com/channel/UCHcISerlF9ULzIUN2ap3bew/videos"><span class="play"></span>Ver videos de Timo</a><a class="btn ghost" href="https://www.youtube.com/channel/UCHcISerlF9ULzIUN2ap3bew?sub_confirmation=1">Suscribite</a></div>
+ </div>
+</section>
+
+<!-- GUIAS -->
+<section class="band" id="guias">
+ <div class="wrap">
+  <h2>Guías</h2>
+  <p class="lead">Cuatro guías cortas para entender lo básico antes de firmar nada. Las reglas cambian según el país: confirma siempre con un escribano, abogado o tu banco.</p>
+  <div class="guides">
+   <article class="guide" id="guia-comprar">
+    <h3>Cómo comprar una casa paso a paso</h3>
+    <ol>
+     <li><b>Haz tus números.</b> Suma ingresos fijos y resta gastos. La cuota tiene que entrar con margen, también si suben otros gastos. Usa la calculadora de arriba con una tasa un poco peor que la que te ofrecen.</li>
+     <li><b>Junta el ahorro inicial.</b> Casi ningún banco financia el 100%: necesitas una entrada y además dinero para gastos de compra (escribano o notario, impuestos, tasación, comisión inmobiliaria).</li>
+     <li><b>Pide preaprobación.</b> Compara varias ofertas por el costo total (en España, la TAE; en otros países, el costo financiero total), no solo por la cuota.</li>
+     <li><b>Busca y visita.</b> Compara precios por metro cuadrado en la zona. Mira humedad, instalaciones, orientación, gastos comunes y el barrio de día y de noche.</li>
+     <li><b>Revisa los papeles.</b> Un profesional estudia los títulos, deudas, embargos, permisos y que quien vende sea realmente el dueño.</li>
+     <li><b>Reserva o compromiso.</b> Firma una seña o boleto con plazos y condiciones claras (qué pasa si el banco no aprueba el crédito).</li>
+     <li><b>Escritura y crédito.</b> Se firma la compraventa y la hipoteca a la vez. Guarda todo y anota la fecha de cada cuota.</li>
+    </ol>
+    <p>Hay programas públicos que ayudan con la primera vivienda. Por ejemplo, en Uruguay el MVOT y el BHU abrieron en 2026 un crédito en UI que financia hasta el 95% a 25 años, con subsidio a la cuota según el ingreso del hogar.</p>
+    <p class="src">Fuentes: <a href="https://www.bde.es/f/webbe/INF/MenuHorizontal/AreasActuacion/conducta/ficheros/Sesion8GuiaQuetengoquesabersivoyapedirhipoteca.pdf">Banco de España: qué tengo que saber si voy a pedir una hipoteca</a> · <a href="https://www.codigopublico.uy/nota/560ded2f67c0c370">Código Público: crédito MVOT-BHU primera vivienda (15/10/2026)</a></p>
+   </article>
+   <article class="guide" id="guia-hipoteca">
+    <h3>Qué es una hipoteca</h3>
+    <p>Es un préstamo para comprar una vivienda en el que la propia vivienda queda como garantía. Si dejas de pagar, el banco puede ejecutarla para cobrarse.</p>
+    <ul>
+     <li><b>Capital:</b> lo que te prestan. <b>Interés:</b> lo que cuesta el préstamo. La cuota mezcla las dos cosas.</li>
+     <li><b>Sistema francés:</b> la cuota es igual todos los meses. Como el interés se calcula sobre lo que todavía debes, al principio pagas mucho interés y poco capital.</li>
+     <li><b>Tasa fija o variable:</b> la fija no cambia; la variable sigue un índice (en España, el Euríbor) más un margen, y la cuota puede subir o bajar.</li>
+     <li><b>Préstamos indexados:</b> en Argentina existen créditos en UVA y en Uruguay en UI. La deuda se mide en una unidad que sube con la inflación: la tasa es más baja, pero la cuota en moneda sube mes a mes.</li>
+     <li><b>Mira el costo total</b> (TAE o costo financiero total), los seguros obligatorios y si puedes adelantar pagos sin penalización.</li>
+    </ul>
+    <p class="src">Fuentes: <a href="https://www.bde.es/wbe/es/areas-actuacion/educacion-financiera/recursos/finanzas-personales-tipi-y-las-finanzas/videos-tipi/calculo-de-la-cuota-de-tu-prestamo-hipotecario.html">Banco de España: cálculo de la cuota de tu préstamo hipotecario</a> · <a href="https://clientebancario.bde.es/pcb/es/menu-horizontal/podemosayudarte/simuladores/simulador_prestamo_hipotecario_personal.html">Banco de España: simulador de préstamo hipotecario</a> · <a href="https://www.ambito.com/que-es-la-unidad-valor-adquisitivo-uva-n5048512">Ámbito: qué es la UVA</a> · <a href="https://www.gub.uy/direccion-general-impositiva/comunicacion/publicaciones/cotizacion-unidad-indexada-ui-2026">DGI Uruguay: cotización de la UI 2026</a></p>
+   </article>
+   <article class="guide" id="guia-fideicomiso">
+    <h3>Cómo funciona un fideicomiso en pozo</h3>
+    <p>"En pozo" quiere decir comprar antes de que el edificio exista. El fideicomiso es el contrato que ordena ese negocio.</p>
+    <ul>
+     <li><b>Las partes:</b> los <b>fiduciantes</b> aportan el terreno o el dinero (los compradores suelen serlo); el <b>fiduciario</b> administra el patrimonio y lleva adelante la obra; los <b>beneficiarios</b> reciben las unidades al final.</li>
+     <li><b>Patrimonio separado:</b> lo aportado no se mezcla con los bienes del fiduciario ni del desarrollador. Es una protección importante, pero no garantiza que la obra termine.</li>
+     <li><b>Cómo pagas:</b> un anticipo y cuotas durante la obra, que muchas veces se ajustan por el costo de la construcción. Por eso el precio final puede ser más alto que el inicial.</li>
+     <li><b>La ventaja:</b> suele ser más barato que comprar terminado. <b>El riesgo:</b> demoras, aumentos de costos y que el proyecto no se complete.</li>
+     <li><b>Antes de entrar:</b> lee el contrato completo, averigua la trayectoria del fiduciario y del constructor, confirma permisos de obra y pregunta qué pasa si alguien deja de pagar.</li>
+    </ul>
+    <p class="src">Fuentes: <a href="https://impo.com.uy/bases/leyes/17703-2003">IMPO: Ley 17.703 de fideicomiso (Uruguay)</a> · <a href="https://abogados.com.ar/index.php/el-tratamiento-del-fideicomiso-en-el-codigo-civil-y-comercial-de-la-nacion/16019">Abogados.com.ar: el fideicomiso en el Código Civil y Comercial (Argentina)</a></p>
+   </article>
+   <article class="guide" id="guia-alquilar">
+    <h3>Qué mirar antes de alquilar</h3>
+    <ul>
+     <li><b>Nunca pagues sin ver.</b> Visita la vivienda y confirma que quien la ofrece es el dueño o una inmobiliaria real. Las estafas con fotos copiadas son comunes.</li>
+     <li><b>El contrato:</b> plazo, monto, cómo y cuándo se ajusta, quién paga qué (impuestos, gastos comunes, arreglos) y cómo se rescinde.</li>
+     <li><b>El ajuste:</b> cada país tiene su regla. En Uruguay muchos contratos se reajustan con el índice que publica la Caja Notarial; en España, un decreto de 2026 limita al 2% la suba anual sin acuerdo hasta fines de 2027.</li>
+     <li><b>La garantía:</b> depósito, seguro de alquiler o garante. Compara su costo, porque se suma al alquiler.</li>
+     <li><b>El estado:</b> saca fotos con fecha al entrar y anota cada detalle en el contrato o en un inventario.</li>
+     <li><b>Recibos:</b> paga siempre con transferencia o recibo firmado.</li>
+    </ul>
+    <p class="src">Fuentes: <a href="https://www.cajanotarial.org.uy/innovaportal/v/3481/1/innova.front/indice-de-reajuste-de-alquileres.html">Caja Notarial de Uruguay: índice de reajuste de alquileres</a> · <a href="https://www.infobae.com/espana/2026/12/04/si-vives-de-alquiler-la-prorroga-de-hasta-dos-anos-y-el-tope-del-2-siguen-vigentes-aunque-el-pp-quiera-derogar-el-decreto/">Infobae España: prórroga y tope del 2% (04/12/2026)</a> · <a href="https://expansion.mx/finanzas-personales/2019/07/23/rentar-un-depa-estos-consejos-para-evitar-ser-defraudado">Expansión: consejos para rentar sin ser defraudado</a></p>
+   </article>
+  </div>
+  <div class="cta"><img class="pose" src="img/P166_Frente_a_una_pizarra.webp" alt="Timo frente a una pizarra" width="90" height="160" loading="lazy"><p>Cada guía tiene su versión animada: Timo explica hipotecas, fideicomisos y alquileres en pocos minutos.</p><a class="btn red" href="https://www.youtube.com/channel/UCHcISerlF9ULzIUN2ap3bew/videos"><span class="play"></span>Ver las explicaciones</a><a class="btn ghost" href="https://www.youtube.com/channel/UCHcISerlF9ULzIUN2ap3bew?sub_confirmation=1">Suscribite</a></div>
+ </div>
+</section>
+
+<!-- NOTICIAS -->
+<section class="band alt" id="noticias">
+ <div class="wrap">
+  <h2>Noticias inmobiliarias</h2>
+  <p class="lead">Resúmenes propios de noticias publicadas entre el 23 de noviembre y el 7 de diciembre de 2026. Cada una enlaza a la nota original.</p>
+  <div class="news" id="newsList"></div>
+  <div class="cta"><img class="pose" src="img/P119_Leyendo_un_diario.webp" alt="Timo leyendo el diario" width="90" height="160" loading="lazy"><p>Las noticias más interesantes se convierten en videos. Suscríbete para verlas explicadas por Timo.</p><a class="btn red" href="https://www.youtube.com/channel/UCHcISerlF9ULzIUN2ap3bew?sub_confirmation=1">Suscribite al canal</a><a class="btn ghost" href="https://www.youtube.com/channel/UCHcISerlF9ULzIUN2ap3bew/shorts">Ver los Shorts</a></div>
+ </div>
+</section>
+
+<!-- DATOS -->
+<section class="band" id="datos">
+ <div class="wrap">
+  <h2>Datos de vivienda</h2>
+  <p class="lead">Precios, alquileres y tasas de cinco países, con la fuente de cada número. Los datos son los últimos publicados a diciembre de 2026.</p>
+  <div class="data" id="dataList"></div>
+  <div class="cta"><img class="pose" src="img/P074_Con_un_grafico_en_un_cartel.webp" alt="Timo con un gráfico" width="90" height="160" loading="lazy"><p>Detrás de cada número hay una historia. Timo la cuenta en el canal.</p><a class="btn red" href="https://www.youtube.com/channel/UCHcISerlF9ULzIUN2ap3bew"><span class="play"></span>Ver el canal en YouTube</a><a class="btn ghost" href="https://www.youtube.com/channel/UCHcISerlF9ULzIUN2ap3bew?sub_confirmation=1">Suscribite</a></div>
+ </div>
+</section>
+
+<footer class="band" id="aviso">
+ <div class="wrap">
+  <div class="legal"><img class="pose" src="img/P042_Apuntando_al_espectador_con_control.webp" alt="Timo apuntando con el control" width="90" height="160" loading="lazy"><div><h2>Aviso legal</h2>
+  <p>Todo el contenido de este sitio y del canal TimoClips es educativo e informativo. No es asesoramiento financiero, legal, impositivo ni inmobiliario. Las calculadoras dan estimaciones con los supuestos que tú eliges y no reemplazan una oferta de un banco ni la consulta con un profesional. Las noticias y datos citan su fuente; verifica siempre la información vigente antes de decidir.</p>
+  <p>Timo es un personaje original del canal TimoClips; las imágenes son de su biblioteca de poses. <a href="https://www.youtube.com/channel/UCHcISerlF9ULzIUN2ap3bew">youtube.com/channel/UCHcISerlF9ULzIUN2ap3bew</a></p>
+ </div></div>
+</div>
+</footer>
+
+<script>
+{
+/*CALC*/
+function cuotaFrancesa(P, tasaAnual, meses){
+  const r = tasaAnual/100/12;
+  if (meses <= 0) return 0;
+  if (r === 0) return P/meses;
+  return P*r/(1-Math.pow(1+r,-meses));
+}
+function amortizacion(P, tasaAnual, meses){
+  const r = tasaAnual/100/12, c = cuotaFrancesa(P,tasaAnual,meses);
+  let saldo = P, totInt = 0, totPag = 0; const filas = [];
+  for (let k=1;k<=meses;k++){
+    const interes = saldo*r;
+    let capital = c-interes, cuota = c;
+    if (k===meses){ capital = saldo; cuota = capital+interes; }
+    saldo -= capital; totInt += interes; totPag += cuota;
+    filas.push({mes:k,cuota,interes,capital,saldo:Math.max(saldo,0)});
+  }
+  return {cuota:c,filas,totalPagado:totPag,totalInteres:totInt};
+}
+/* Préstamo en unidades (UI/UVA): la deuda y la cuota se fijan en unidades; la cuota en moneda = cuota en unidades x valor de la unidad ese mes.
+   El valor de la unidad crece con la inflación supuesta; mes 1 = valor de hoy. */
+function indexado(P, tasaReal, meses, inflacionAnual, valorHoy){
+  const u = P/valorHoy, base = amortizacion(u,tasaReal,meses);
+  const g = Math.pow(1+inflacionAnual/100,1/12);
+  let tot = 0, totInt = 0;
+  const filas = base.filas.map(f=>{const v = valorHoy*Math.pow(g,f.mes-1);
+    const o = {mes:f.mes,cuota:f.cuota*v,interes:f.interes*v,capital:f.capital*v,saldo:f.saldo*v,unidades:f.cuota};
+    tot += o.cuota; totInt += o.interes; return o;});
+  return {cuotaUnidades:base.cuota,unidades:u,filas,totalPagado:tot,totalInteres:totInt,cuota:filas[0]?filas[0].cuota:0};
+}
+function alquilarOComprar(p){
+  const N = Math.round(p.anios*12), nH = Math.round(p.plazo*12);
+  const entrada = p.precio*p.entradaPct/100, gastos = p.precio*p.gastosCompraPct/100;
+  const P = p.precio-entrada, r = p.tasa/100/12, c = cuotaFrancesa(P,p.tasa,nH);
+  const rm = Math.pow(1+p.rendimiento/100,1/12)-1, gv = Math.pow(1+p.subaVivienda/100,1/12);
+  let saldo = P, valor = p.precio, alq = p.alquiler, invC = 0, invA = entrada+gastos;
+  let pagC = entrada+gastos, pagA = 0, intereses = 0;
+  for (let m=1;m<=N;m++){
+    invC *= 1+rm; invA *= 1+rm;
+    let cuota = 0;
+    if (m<=nH && saldo>0){ const i = saldo*r; cuota = Math.min(c, saldo+i); saldo = Math.max(saldo-(cuota-i),0); intereses += i; }
+    const outC = cuota + valor*p.gastosPropPct/100/12, outA = alq;
+    pagC += outC; pagA += outA;
+    const d = outC-outA;
+    if (d>0) invA += d; else invC += -d;
+    valor *= gv;
+    if (m%12===0) alq *= 1+p.subaAlquiler/100;
+  }
+  const netoC = valor-saldo+invC, netoA = invA;
+  return {cuota:c,valorFinal:valor,saldo,netoComprar:netoC,netoAlquilar:netoA,pagadoComprar:pagC,pagadoAlquilar:pagA,intereses,invC,invA,alquilerFinal:alq};
+}
+/*ENDCALC*/
+
+const NOTICIAS = [
+ {fecha:"2026-12-07",pais:"Argentina",titulo:"Nueva subasta de fondos de la ANSES para créditos hipotecarios",
+  texto:"El jueves 10 de diciembre el Banco Central licita $250.000 millones del Fondo de Garantía de Sustentabilidad para que los bancos den hipotecas de primera vivienda. Es la cuarta subasta: las anteriores fueron de $200.000 millones y la meta total es $2 billones.",
+  fuente:"Infobae",url:"https://www.infobae.com/economia/2026/12/07/semana-de-tasas-clave-ultima-licitacion-de-pesos-cambios-en-fondos-para-credito-hipotecario-y-el-dato-de-inflacion-de-caba/"},
+ {fecha:"2026-12-05",pais:"España",titulo:"Los precios se moderan, pero comprar será más difícil en 2027",
+  texto:"El Euríbor a 12 meses cerró noviembre en 3,314%, más de un punto por encima de un año antes. Fotocasa calcula que con 800 euros de cuota a 30 años hoy se pide unos 22.000 euros menos que con una tasa del 3%, y prevé un 10% menos de hipotecas en 2027.",
+  fuente:"El Español",url:"https://www.elespanol.com/invertia/observatorios/vivienda/20261205/precio-vivienda-empieza-moderarse-espanoles-vez-margen-comprar-casa/1003744484140_0.html"},
+ {fecha:"2026-12-04",pais:"España",titulo:"La vivienda sube 11,9% en un año, su menor alza en casi dos años",
+  texto:"Según el INE, el precio de la vivienda subió 11,9% interanual en el tercer trimestre y 2,7% frente al trimestre anterior. Todas las comunidades suben; Ceuta, Asturias y Melilla lideran con más del 15%.",
+  fuente:"elDiario.es",url:"https://www.eldiario.es/economia/vivienda-sube-12-respecto-ano-pasado-33-acumulado-2024_1_13716264.html"},
+ {fecha:"2026-12-04",pais:"España",titulo:"La prórroga de dos años y el tope del 2% en alquileres siguen vigentes",
+  texto:"El decreto de vivienda convalidado el 12 de noviembre permite a inquilinos al día pedir hasta dos años más de contrato y limita al 2% la suba anual sin acuerdo hasta fines de 2027. Aunque el PP anunció que lo derogaría, eso exigiría una nueva norma.",
+  fuente:"Infobae",url:"https://www.infobae.com/espana/2026/12/04/si-vives-de-alquiler-la-prorroga-de-hasta-dos-anos-y-el-tope-del-2-siguen-vigentes-aunque-el-pp-quiera-derogar-el-decreto/"},
+ {fecha:"2026-12-04",pais:"Argentina",titulo:"En Buenos Aires los departamentos suben y las casas bajan",
+  texto:"El metro cuadrado de departamento en CABA llegó a una mediana de US$ 2.698 en noviembre (+4% en un año), mientras el de casas quedó en US$ 1.303 (-1,8%). Palermo es el barrio más caro con US$ 3.515.",
+  fuente:"Infobae (datos UdeSA y Mercado Libre)",url:"https://www.infobae.com/economia/2026/12/04/casas-mas-baratas-departamentos-mas-caros-como-evolucionan-los-precios-de-las-propiedades-en-caba-y-cuanto-cuestan-en-dolares/"},
+ {fecha:"2026-12-04",pais:"Argentina",titulo:"Cómo serán los créditos que salgan de la subasta de la ANSES",
+  texto:"Los bancos que ganen fondos deben prestarlos en 90 días, a cinco años de colocación y con tasas entre UVA más 4,5% y UVA más 7,5%. Cada banco tiene topes según su tamaño y su cartera hipotecaria.",
+  fuente:"Noticias Argentinas",url:"https://noticiasargentinas.com/economia/creditos-hipotecarios--el-gobierno-lanzo-una-nueva-licitacion-y-amplio-los-fondos-de-la-anses_a6b1319b332f95e28b445553c"},
+ {fecha:"2026-12-04",pais:"Chile",titulo:"Casi 4 de cada 10 compras de vivienda son de inversionistas",
+  texto:"Un estudio de HousPricing sobre unas 843 mil compraventas muestra que los inversionistas pasaron del 33,4% en 2021 al 38,7% en 2025. En departamentos usados de la Región Metropolitana ya son casi la mitad.",
+  fuente:"G5 Noticias",url:"https://g5noticias.cl/2026/12/04/comprar-para-vivir-o-para-invertir-estudio-revela-que-casi-4-de-cada-10-compraventas-corresponden-a-inversionistas/"},
+ {fecha:"2026-12-02",pais:"Uruguay",titulo:"Montevideo recibe a los ministros de vivienda de la región",
+  texto:"Empezó en Montevideo la 35ª Asamblea del Foro Minurvi, con la CEPAL y ONU-Hábitat. La ministra Tamara Paseyro planteó que la política de vivienda debe ir más allá de construir o regularizar y pensar en el hábitat completo.",
+  fuente:"la diaria",url:"https://ladiaria.com.uy/politica/articulo/2026/12/paseyro-el-abordaje-de-las-politicas-de-acceso-a-la-vivienda-debe-superar-la-mirada-exclusivamente-habitacional/"},
+ {fecha:"2026-12-02",pais:"México",titulo:"Infonavit ya colocó más de 53 mil viviendas",
+  texto:"El instituto entrega casas en 145 conjuntos habitacionales, 58 ya agotados, y abrirá otros 10 fraccionamientos en diciembre. En Nuevo León espera llegar a 27.600 viviendas al cierre de 2026.",
+  fuente:"Vanguardia",url:"https://vanguardia.com.mx/noticias/mexico/coloca-infonavit-mas-de-53-mil-viviendas-en-mexico-abrira-10-nuevos-fraccionamientos-en-diciembre-PG25239273"},
+ {fecha:"2026-12-01",pais:"Chile",titulo:"Desde el 1 de diciembre la primera venta de viviendas nuevas no paga IVA",
+  texto:"La Ley 21.850 exime de IVA hasta el 30 de noviembre de 2027 la primera venta de viviendas nuevas con recepción municipal antes del 17 de octubre de 2026, sin tope de precio. (Nota publicada el 9 de noviembre; la medida rige desde el 1 de diciembre.)",
+  fuente:"Prensa Digital",url:"https://www.prensadigital.cl/exencion-iva-viviendas-nuevas-diciembre-2026.html"},
+ {fecha:"2026-11-28",pais:"Colombia",titulo:"Bogotá tendrá su récord de ventas de vivienda nueva",
+  texto:"Camacol proyecta cerca de 52.000 viviendas nuevas vendidas en Bogotá en 2026, un 5% más que en 2025. Tres de cada cuatro son vivienda de interés social, impulsadas por el programa Mi Casa en Bogotá.",
+  fuente:"La FM",url:"https://www.lafm.com.co/economia/ventas-vivienda-nueva-bogota-record-historico-2026-proyecciones-2027-418607"}
+];
+
+const DATOS = [
+ {titulo:"España: precio de la vivienda",big:"+11,9%",sub:"interanual, tercer trimestre de 2026 (INE). Comunidades con más y menos suba:",
+  barras:[["Ceuta",16.7],["Asturias",15.8],["Melilla",15.7],["Navarra",9.5],["País Vasco",9.2]],u:"%",
+  fuente:"elDiario.es con datos del INE, 04/12/2026",url:"https://www.eldiario.es/economia/vivienda-sube-12-respecto-ano-pasado-33-acumulado-2024_1_13716264.html"},
+ {titulo:"Buenos Aires: metro cuadrado por barrio",big:"US$ 2.698",sub:"mediana del m² de departamento en venta en CABA, noviembre de 2026:",
+  barras:[["Palermo",3515],["Núñez",3485],["Belgrano",3469],["San Nicolás",1796],["Balvanera",1695]],u:"US$",
+  fuente:"Infobae con datos de UdeSA y Mercado Libre, 04/12/2026",url:"https://www.infobae.com/economia/2026/12/04/casas-mas-baratas-departamentos-mas-caros-como-evolucionan-los-precios-de-las-propiedades-en-caba-y-cuanto-cuestan-en-dolares/"},
+ {titulo:"Gran Buenos Aires: m² por zona",big:"$ 20.000",sub:"mediana del alquiler por m² de departamento en CABA. Precio de venta por m² (US$) por zona:",
+  barras:[["CABA",2698],["GBA Norte",2281],["GBA Sur",1653],["GBA Oeste",1558]],u:"US$",
+  fuente:"Bank Magazine con datos de UdeSA y Mercado Libre, 04/12/2026",url:"https://bankmagazine.com.ar/los-departamentos-en-noviembre/"},
+ {titulo:"México: precio de la vivienda con crédito",big:"+7,6%",sub:"enero a septiembre de 2026 (Índice SHF); avalúo promedio de 1.977.228 pesos. Zonas metropolitanas:",
+  barras:[["Guadalajara",10],["Tijuana",8.9],["Puebla-Tlaxcala",8.2],["Monterrey",7.8],["Valle de México",4.6]],u:"%",
+  fuente:"El Informador con datos de la SHF, 12/11/2026",url:"https://www.informador.mx/economia/credito-de-vivienda-crecio-7--en-tercer-trimestre-de-2026-20261112-0061.html"},
+ {titulo:"Uruguay: alquiler promedio",big:"$ 22.510",sub:"por mes en septiembre de 2026, +4,7% en un año, sobre 151.372 contratos vigentes. Dónde están los contratos:",
+  barras:[["Montevideo",70.44],["Canelones",11.67],["Maldonado",4.35]],u:"%",
+  fuente:"Ámbito con datos del INE, 12/11/2026",url:"https://www.ambito.com/uruguay/los-alquileres-siguen-encareciendose-y-la-cantidad-contratos-crecio-mas-un-4-n6344641"},
+ {titulo:"España: tasa de referencia de las hipotecas",big:"3,314%",sub:"Euríbor a 12 meses al cierre de noviembre de 2026, más de un punto por encima de un año antes. Con una cuota de 800 € a 30 años:",
+  barras:[["Préstamo al 3%",190000],["Préstamo al 4%",168000]],u:"€",
+  fuente:"El Español con datos de Fotocasa, 05/12/2026",url:"https://www.elespanol.com/invertia/observatorios/vivienda/20261205/precio-vivienda-empieza-moderarse-espanoles-vez-margen-comprar-casa/1003744484140_0.html"},
+ {titulo:"España: alquiler por metro cuadrado",big:"15,2 €/m²",sub:"precio medio del alquiler en noviembre de 2026, un 6% más que un año antes (Idealista). España crea más de 200.000 hogares al año y construye unas 100.000 viviendas:",
+  barras:[["Hogares nuevos / año",200000],["Viviendas nuevas / año",100000]],u:"",
+  fuente:"El Español, 05/12/2026",url:"https://www.elespanol.com/invertia/observatorios/vivienda/20261205/precio-vivienda-empieza-moderarse-espanoles-vez-margen-comprar-casa/1003744484140_0.html"},
+ {titulo:"Argentina: tasa de los nuevos créditos hipotecarios",big:"UVA + 4,5% a 7,5%",sub:"rango de tasa de los préstamos que se den con los fondos de la ANSES subastados en diciembre de 2026. Fondos por subasta ($ millones):",
+  barras:[["Subastas 1 a 3 (c/u)",200000],["Subasta 4",250000]],u:"",
+  fuente:"Noticias Argentinas, 04/12/2026",url:"https://noticiasargentinas.com/economia/creditos-hipotecarios--el-gobierno-lanzo-una-nueva-licitacion-y-amplio-los-fondos-de-la-anses_a6b1319b332f95e28b445553c"},
+ {titulo:"Chile: quién compra viviendas",big:"38,7%",sub:"de las compraventas de 2025 fueron de inversionistas (dato preliminar). Evolución:",
+  barras:[["Inversionistas 2021",33.4],["Inversionistas 2025",38.7],["Primera vivienda 2025",61.3]],u:"%",
+  fuente:"G5 Noticias con estudio de HousPricing, 04/12/2026",url:"https://g5noticias.cl/2026/12/04/comprar-para-vivir-o-para-invertir-estudio-revela-que-casi-4-de-cada-10-compraventas-corresponden-a-inversionistas/"}
+];
+
+const $ = id=>document.getElementById(id);
+const esc = s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const nf0 = new Intl.NumberFormat("es-ES",{maximumFractionDigits:0,useGrouping:"always"});
+const nf2 = new Intl.NumberFormat("es-ES",{minimumFractionDigits:2,maximumFractionDigits:2,useGrouping:"always"});
+const num = id=>{const v = parseFloat($(id).value); return isFinite(v)?v:0;};
+const fmtFecha = s=>{const [y,m,d]=s.split("-");return d+"/"+m+"/"+y;};
+let modo = "nom", tabla = "anio";
+
+function money(v,dec){const s=$("hS").value;return s+" "+(dec?nf2:nf0).format(v);}
+
+function calcH(){
+  const P = Math.max(num("hP"),0), t = Math.max(num("hT"),0), n = Math.min(Math.max(Math.round(num("hN")),1),40)*12;
+  const idx = modo==="idx";
+  const inf = num("hI"), vU = num("hU")>0?num("hU"):1;
+  const R = idx ? indexado(P,t,n,inf,vU) : amortizacion(P,t,n);
+  const f = R.filas, cap = P;
+  let k = '<div class="kpi main"><span>'+(idx?'Primera cuota':'Cuota mensual')+'</span><b>'+money(R.cuota,true)+'</b></div>';
+  if (idx){ const c12=f[Math.min(108,f.length-1)].cuota; k+='<div class="kpi"><span>Cuota en el año 10</span><b>'+money(c12,true)+'</b></div>'; }
+  k+='<div class="kpi"><span>Total pagado</span><b>'+money(R.totalPagado)+'</b></div><div class="kpi"><span>Total de intereses</span><b>'+money(R.totalInteres)+'</b></div>';
+  $("hK").innerHTML = k;
+  const anios = []; for (let i=0;i<f.length;i++){const a=Math.floor(i/12); if(!anios[a]) anios[a]={a:a+1,cuota:0,int:0,cap:0,saldo:0}; anios[a].cuota+=f[i].cuota; anios[a].int+=f[i].interes; anios[a].cap+=f[i].capital; anios[a].saldo=f[i].saldo;}
+  drawH(anios);
+  const pct = R.totalPagado>0 ? R.totalInteres/R.totalPagado*100 : 0;
+  const a1 = anios[0];
+  let x = '<p><b>Qué significa:</b> de cada 100 que pagas en total, '+nf0.format(pct)+' son intereses. En el primer año, '+nf0.format(a1.cuota>0?a1.int/a1.cuota*100:0)+'% de lo que pagas es interés; en el último, '+nf0.format(anios[anios.length-1].cuota>0?anios[anios.length-1].int/anios[anios.length-1].cuota*100:0)+'%.</p>';
+  if (idx) x += '<p><b>En UI o UVA:</b> debes '+nf2.format(R.unidades)+' unidades y la cuota es siempre '+nf2.format(R.cuotaUnidades)+' unidades. Si la inflación es '+nf2.format(inf)+'% por año, la cuota en moneda sube igual que la inflación: si tu sueldo sube al mismo ritmo, el peso de la cuota no cambia. Si la inflación supera a tu sueldo, la cuota pesa cada vez más.</p>';
+  x += '<p class="note">Cálculo: cuota = P × r / (1 − (1 + r)<sup>−n</sup>), con r = tasa anual / 12 y n = meses. No incluye seguros, impuestos ni comisiones.</p>';
+  $("hX").innerHTML = x;
+  const rows = tabla==="anio" ? anios.map(a=>[a.a,a.cuota,a.cap,a.int,a.saldo]) : f.map(m=>[m.mes,m.cuota,m.capital,m.interes,m.saldo]);
+  $("hTab").innerHTML = '<thead><tr><th>'+(tabla==="anio"?'Año':'Mes')+'</th><th>Pagado</th><th>Capital</th><th>Interés</th><th>Saldo</th></tr></thead><tbody>'+rows.map(r=>'<tr><td>'+r[0]+'</td><td>'+nf2.format(r[1])+'</td><td>'+nf2.format(r[2])+'</td><td>'+nf2.format(r[3])+'</td><td>'+nf2.format(r[4])+'</td></tr>').join('')+'</tbody>';
+}
+let lastAnios = [];
+function drawH(anios){
+  lastAnios = anios;
+  const box = $("hFig"), W = box.clientWidth||600, H = box.clientHeight||280;
+  const mL=56,mR=8,mT=10,mB=26, w=W-mL-mR, h=H-mT-mB;
+  const max = Math.max(...anios.map(a=>a.cap+a.int),1);
+  const step = Math.pow(10,Math.floor(Math.log10(max))); const nice = [1,2,2.5,5,10].map(m=>m*step).find(v=>max/v<=5)||step*10;
+  const top = Math.ceil(max/nice)*nice, bw = w/anios.length, gap = Math.min(4,bw*.25);
+  let s = '<svg viewBox="0 0 '+W+' '+H+'" aria-hidden="true">';
+  for (let v=0; v<=top+1e-9; v+=nice){const y=mT+h-(v/top)*h; s+='<line x1="'+mL+'" x2="'+(W-mR)+'" y1="'+y+'" y2="'+y+'" stroke="var(--line)"/><text x="'+(mL-6)+'" y="'+(y+4)+'" text-anchor="end">'+esc(nf0.format(v))+'</text>';}
+  const every = Math.ceil(anios.length/(W<520?6:12));
+  anios.forEach((a,i)=>{const x=mL+i*bw+gap/2, hc=a.cap/top*h, hi=a.int/top*h;
+    s+='<rect x="'+x+'" y="'+(mT+h-hc)+'" width="'+(bw-gap)+'" height="'+hc+'" fill="var(--blue)"><title>Año '+a.a+': capital '+nf0.format(a.cap)+'</title></rect>';
+    s+='<rect x="'+x+'" y="'+(mT+h-hc-hi)+'" width="'+(bw-gap)+'" height="'+hi+'" fill="var(--red)"><title>Año '+a.a+': interés '+nf0.format(a.int)+'</title></rect>';
+    if (i%every===0) s+='<text x="'+(x+(bw-gap)/2)+'" y="'+(H-6)+'" text-anchor="middle">'+a.a+'</text>';});
+  s += '</svg>'; box.innerHTML = s;
+}
+const roH = new ResizeObserver(()=>{ if(lastAnios.length) drawH(lastAnios); }); roH.observe($("hFig"));
+
+function setSeg(a,b,on){ $(a).setAttribute("aria-pressed",on?"true":"false"); $(b).setAttribute("aria-pressed",on?"false":"true"); }
+$("mNom").addEventListener("click",()=>{modo="nom";setSeg("mNom","mIdx",true);$("idxBox").hidden=true;$("hT").value=5;calcH();});
+$("mIdx").addEventListener("click",()=>{modo="idx";setSeg("mNom","mIdx",false);$("idxBox").hidden=false;$("hT").value=4.5;calcH();});
+$("tA").addEventListener("click",()=>{tabla="anio";setSeg("tA","tM",true);calcH();});
+$("tM").addEventListener("click",()=>{tabla="mes";setSeg("tA","tM",false);calcH();});
+$("fH").addEventListener("input",calcH);
+$("fH").addEventListener("submit",e=>e.preventDefault());
+
+function calcR(){
+  const p = {precio:Math.max(num("rPrecio"),0),alquiler:Math.max(num("rAlq"),0),entradaPct:Math.min(Math.max(num("rEnt"),0),100),gastosCompraPct:Math.max(num("rGc"),0),
+    tasa:Math.max(num("rTasa"),0),plazo:Math.min(Math.max(Math.round(num("rPlazo")),1),40),subaAlquiler:num("rSa"),subaVivienda:num("rSv"),
+    gastosPropPct:Math.max(num("rGp"),0),rendimiento:num("rRend"),anios:Math.min(Math.max(Math.round(num("rAnios")),1),40)};
+  const R = alquilarOComprar(p), s = $("hS").value;
+  const m = v=>s+" "+nf0.format(v);
+  const dif = R.netoComprar-R.netoAlquilar, gana = dif>=0?"Comprar":"Alquilar";
+  $("rV").textContent = Math.abs(dif)<1 ? "Empate a "+p.anios+" años" : gana+" te deja "+m(Math.abs(dif))+" más a "+p.anios+" años";
+  const mx = Math.max(R.netoComprar,R.netoAlquilar,1);
+  const bar = (n,v,c)=>'<div class="bar"><span>'+n+'</span><div class="track"><div class="fill" style="width:'+Math.max(0,v/mx*100).toFixed(1)+'%;background:'+c+'"></div></div><b>'+m(v)+'</b></div>';
+  $("rDuo").innerHTML = bar("Comprando",R.netoComprar,"var(--blue)")+bar("Alquilando",R.netoAlquilar,"var(--muted)");
+  $("rK").innerHTML = '<div class="kpi main"><span>Cuota de hipoteca</span><b>'+m(R.cuota)+'</b></div><div class="kpi"><span>Alquiler en el año '+p.anios+'</span><b>'+m(R.alquilerFinal/(1+p.subaAlquiler/100))+'</b></div><div class="kpi"><span>Valor de la casa al final</span><b>'+m(R.valorFinal)+'</b></div><div class="kpi"><span>Deuda pendiente</span><b>'+m(R.saldo)+'</b></div>';
+  $("rX").innerHTML = '<p><b>Comprando:</b> tu patrimonio es la casa ('+m(R.valorFinal)+') menos lo que aún debes ('+m(R.saldo)+') más lo que invertiste los meses en que te salía más barato que alquilar ('+m(R.invC)+'). Pagaste '+m(R.intereses)+' de intereses.</p><p><b>Alquilando:</b> invertiste el ahorro inicial y los gastos de compra que no pagaste, más la diferencia cada mes que alquilar salía más barato: llegas a '+m(R.invA)+'.</p><p class="note">Supuestos simples: no incluye impuestos sobre ganancias, mudanzas ni costos de vender. Cambia los supuestos y mira cómo se mueve el resultado.</p>';
+}
+$("fR").addEventListener("input",calcR);
+$("fR").addEventListener("submit",e=>e.preventDefault());
+$("hS").addEventListener("change",calcR);
+
+$("newsList").innerHTML = NOTICIAS.slice().sort((a,b)=>b.fecha.localeCompare(a.fecha)).map(n=>
+  '<article class="item"><div class="meta"><span class="tag">'+esc(n.pais)+'</span><span>'+esc(fmtFecha(n.fecha))+'</span><span>'+esc(n.fuente)+'</span></div><h3>'+esc(n.titulo)+'</h3><p>'+esc(n.texto)+'</p><a href="'+esc(n.url)+'">Leer la nota en '+esc(n.fuente)+'</a></article>').join('');
+
+$("dataList").innerHTML = DATOS.map(d=>{
+  const mx = Math.max(...d.barras.map(b=>b[1]));
+  const lab = v=> d.u==="%" ? nf2.format(v).replace(/,00$/,"").replace(/0$/,"")+"%" : (d.u?d.u+" ":"")+nf0.format(v);
+  return '<article class="card"><h3>'+esc(d.titulo)+'</h3><div class="big">'+esc(d.big)+'</div><p class="note" style="margin:0">'+esc(d.sub)+'</p><div class="hb">'+
+   d.barras.map((b,i)=>'<div><span>'+esc(b[0])+'</span><span class="t"><span class="f'+(i===0?' hi':'')+'" style="display:block;width:'+(b[1]/mx*100).toFixed(1)+'%"></span></span><em>'+esc(lab(b[1]))+'</em></div>').join('')+
+   '</div><p class="src">Fuente: <a href="'+esc(d.url)+'">'+esc(d.fuente)+'</a></p></article>';}).join('');
+
+calcH(); calcR();
+}
+</script>
+</body>
+</html>
