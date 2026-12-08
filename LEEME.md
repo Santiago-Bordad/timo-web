@@ -87,4 +87,4 @@ Calculadoras nuevas: gastos de 100.000 con 2% + 3,5% + 3% = 8.500; 30% de un ing
 
 ## Fuentes a revisar cada tanto
 
-Algunas cifras de Aprende vienen de notas viejas y conviene renovarlas: Chile (Diario Financiero 2021, 24horas 2023), Colombia (CMS 2023). Si cambia una cifra, cambiala en la sección, en la calculadora de gastos (`const PRESETS`) y en el chat (`TIMO_QA`).
+Algunas cifras de Aprende vienen de notas viejas y conviene renovarlas: gastos de compra en Chile (Diario Financiero 2021) e ingresos para arrendar en Chile (24horas 2023). El 09/12/2026 se sumaron fuentes de 2026 para Colombia (Metrocuadrado), Chile (El Mostrador), México (ISAI, Facturama) y Uruguay (garantía de la CGN, MEF). Si cambia una cifra, cambiala en la sección, en la calculadora de gastos (`const PRESETS`) y en el chat (`TIMO_QA`).
