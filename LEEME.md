@@ -10,8 +10,38 @@ Todo está en un solo archivo, `index.html` (HTML, CSS y JS, sin servidor ni API
 - Inicio con botones "Ver el canal en YouTube" y "Suscribite".
 - Calculadora de hipoteca: sistema francés (cuota, total pagado, intereses, tabla por año o mes, gráfico capital vs. interés) y modo en UI/UVA.
 - Calculadora "¿Alquilar o comprar?" con supuestos editables.
+- Más calculadoras (#calculadoras): gastos de compra por país, cuánto me pueden prestar según mi sueldo y rentabilidad de alquilar una propiedad (largo plazo o por noches tipo Airbnb).
 - 4 guías con fuentes, 11 noticias (23/11 al 07/12/2026) y 9 datos de vivienda con fuente.
+- Sección "Aprende con Timo" (#aprende): gastos de compra por país, requisitos para alquilar por país, checklist de visita (se guarda en el celular), errores comunes, cómo leer un contrato, glosario A-Z con buscador (51 términos) y preguntas frecuentes.
+- Chat "Pregúntale a Timo": botón flotante abajo a la derecha. Sin APIs ni claves: responde con una base propia de 70 preguntas (`const TIMO_QA = [` en `index.html`), sugiere preguntas, enlaza a la sección o calculadora y, si no sabe, ofrece escribir a timoclips.tv@gmail.com o ver el canal.
 - Aviso legal: contenido educativo, no asesoramiento financiero.
+
+## Plan de contenido (08/12/2026)
+
+Ideas evaluadas para que la web tenga más información útil para el público hispano. Elegidas (las 8 mejores por utilidad, poco mantenimiento y que se puedan respaldar con fuentes):
+
+1. Gastos de compra por país (UY, AR, ES, MX, CL, CO) con quién paga qué y fuente de cada cifra.
+2. Requisitos para alquilar por país (garantías, depósito, ingresos, límites legales).
+3. Calculadora de gastos de compra con valores de referencia por país y ahorro total necesario.
+4. Calculadora "¿Cuánto me pueden prestar según mi sueldo?" (regla del % del ingreso, con fuentes de España y Chile).
+5. Calculadora de rentabilidad de alquilar una propiedad (largo plazo o por noches).
+6. Glosario inmobiliario A-Z con el país donde se usa cada palabra.
+7. Checklist para visitar una vivienda + errores comunes + cómo leer un contrato.
+8. Preguntas frecuentes y el chat "Pregúntale a Timo", que las enlaza con todo lo anterior.
+
+Descartadas por ahora: comparativa de países en una sola tabla (los datos no son comparables entre sí: unos son % del precio y otros montos fijos o % del crédito) y calculadora de impuestos por país (cambian seguido y por ciudad).
+
+## Cómo sumar preguntas al chat
+
+1. Buscá `const TIMO_QA = [` en `index.html`.
+2. Cada entrada es así:
+
+```js
+ {id:"nombre-unico",k:"palabra, otra palabra, frase de varias palabras",r:"Respuesta con palabras propias. Si tiene una cifra, que esté en la web con su fuente.",l:[["Texto del botón","#seccion"]]},
+```
+
+3. `k` son palabras clave sin tildes, separadas por coma (una palabra suelta suma 1 punto y tolera errores de tipeo; una frase suma 2). Las entradas por país llevan además `c:"pais, ciudad"` y solo responden si la pregunta nombra ese país.
+4. Corré `node pruebas.js`: verifica que haya al menos 60 entradas, que los links internos existan y que las preguntas de ejemplo caigan en la respuesta correcta.
 
 ## Dónde está publicada
 
@@ -51,5 +81,10 @@ O más fácil: pedíselo a Claude en un chat ("actualizá las noticias de la web
 
 ## Probar las cuentas
 
-Con Node instalado: `node Web/pruebas.js` (tiene que decir `18 OK, 0 FALLAS`).
+Con Node instalado: `node Web/pruebas.js` (tiene que decir `77 OK, 0 FALLAS`).
 Casos: 100.000 al 5% a 20 años = cuota 659,96; 200.000 al 3% a 30 años = 843,21; cuota de 800 a 30 años al 3% y al 4% = préstamo de ~190.000 y ~168.000 (coincide con el ejemplo de Fotocasa en El Español, 05/12/2026).
+Calculadoras nuevas: gastos de 100.000 con 2% + 3,5% + 3% = 8.500; 30% de un ingreso de 2.000 = cuota de 600 (ejemplo de Onda Vasca) y 35% de 3.000 = 1.050 (Consumer); 500 de alquiler sobre 100.000 = 6% bruto. Chat: 33 preguntas de ejemplo.
+
+## Fuentes a revisar cada tanto
+
+Algunas cifras de Aprende vienen de notas viejas y conviene renovarlas: Chile (Diario Financiero 2021, 24horas 2023), Colombia (CMS 2023). Si cambia una cifra, cambiala en la sección, en la calculadora de gastos (`const PRESETS`) y en el chat (`TIMO_QA`).

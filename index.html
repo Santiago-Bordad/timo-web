@@ -148,6 +148,72 @@ details summary{cursor:pointer;font-weight:600;margin-top:14px;color:var(--blue)
 .hb .f.hi{background:var(--red)}
 .hb em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .card .src{margin-top:10px}
+/* calculadoras extra */
+.calcs{display:grid;gap:40px}
+.calcs h3{margin:0 0 6px;font-size:24px}
+.calcs .lead{font-size:16px;margin-bottom:16px}
+.srcs{font-size:13px;color:var(--muted);margin-top:10px}
+.srcs a{overflow-wrap:anywhere}
+/* aprende */
+.subnav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 28px}
+.subnav a{font-size:14px;font-weight:600;text-decoration:none;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.subnav a:hover,.subnav a:focus-visible{border-color:var(--blue);color:var(--blue)}
+.block{margin-top:48px;scroll-margin-top:72px}
+.block:first-of-type{margin-top:0}
+.block>h3{font-size:clamp(22px,3vw,28px);margin:0 0 6px}
+.countries{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:14px}
+.country{border:1px solid var(--line);border-radius:14px;padding:18px 20px;background:var(--bg)}
+.country h4{font:700 18px "Inter Tight",sans-serif;margin:0 0 8px;display:flex;align-items:center;gap:8px}
+.country h4 i{width:10px;height:10px;border-radius:50%;background:var(--red);flex:none}
+.country ul{padding-left:18px;margin:0 0 10px}
+.country li{margin-bottom:6px;font-size:15px}
+.checks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:14px}
+.checks fieldset{border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin:0;background:var(--bg)}
+.checks legend{font:700 16px "Inter Tight",sans-serif;padding:0 6px}
+.checks label{display:flex;gap:10px;align-items:flex-start;color:var(--ink);font-size:15px;font-weight:400;padding:6px 0;cursor:pointer}
+.checks input{width:20px;height:20px;flex:none;margin-top:2px;accent-color:var(--blue)}
+.progress{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:14px;font-size:15px}
+.progress .track{flex:1 1 200px;height:12px;background:var(--panel);border-radius:6px;overflow:hidden;border:1px solid var(--line)}
+.progress .fill{height:100%;background:var(--blue);width:0;transition:width .2s}
+.btn.small{min-height:40px;padding:8px 16px;font-size:15px;border-color:var(--line);color:var(--ink);background:var(--bg);cursor:pointer}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:14px}
+.glos-top{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:14px 0}
+.glos-top input{max-width:360px}
+.letters{display:flex;flex-wrap:wrap;gap:4px}
+.letters a{font:600 14px Inter,sans-serif;text-decoration:none;min-width:30px;text-align:center;padding:4px 6px;border-radius:6px;background:var(--panel)}
+.glos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px;margin:0}
+.glos div{padding:12px 0;border-bottom:1px solid var(--line);scroll-margin-top:80px}
+.glos dt{font:700 17px "Inter Tight",sans-serif}
+.glos dt small{font:500 12px Inter,sans-serif;color:var(--muted);margin-left:6px}
+.glos dd{margin:4px 0 0;font-size:15px}
+.faq details{border-bottom:1px solid var(--line);padding:4px 0 10px}
+.faq details summary{color:var(--ink);font-size:17px}
+.faq details p{margin:8px 0 0}
+/* chat de Timo */
+.tc-btn{position:fixed;z-index:30;right:max(16px,env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:8px;padding:4px 16px 4px 4px;border-radius:999px;border:2px solid var(--blue);background:var(--coal);color:#fff;font:700 15px "Inter Tight",sans-serif;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.3)}
+.tc-btn img{width:44px;height:44px;border-radius:50%;object-fit:cover;object-position:50% 12%;background:#3a4047}
+.tc-btn[aria-expanded=true]{display:none}
+.tc{position:fixed;z-index:31;right:max(16px,env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));width:min(400px,calc(100vw - 32px));height:min(600px,calc(100dvh - 32px));display:flex;flex-direction:column;background:var(--bg);border:1px solid var(--line);border-radius:16px;box-shadow:0 16px 48px rgba(0,0,0,.35);overflow:hidden}
+.tc[hidden]{display:none}
+.tc-head{display:flex;align-items:center;gap:10px;padding:8px 10px 8px 8px;background:var(--coal);color:#fff;border-bottom:3px solid var(--blue)}
+.tc-head img{width:40px;height:40px;border-radius:50%;object-fit:cover;object-position:50% 12%;background:#3a4047}
+.tc-head b{font:700 16px "Inter Tight",sans-serif;flex:1}
+.tc-head button{border:0;background:none;color:#fff;font-size:26px;line-height:1;width:40px;height:40px;cursor:pointer;border-radius:8px}
+.tc-head button:hover{background:var(--coal2)}
+.tc-warn{margin:0;padding:6px 12px;font-size:12px;line-height:1.4;background:var(--blueSoft);color:var(--ink);max-width:none}
+.tc-log{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:10px}
+.tc-msg{max-width:88%;padding:9px 12px;border-radius:14px;font-size:15px;line-height:1.45}
+.tc-msg p{margin:0 0 .4em;max-width:none}.tc-msg p:last-child{margin:0}
+.tc-msg.bot{background:var(--panel);border:1px solid var(--line);align-self:flex-start;border-bottom-left-radius:4px}
+.tc-msg.me{background:var(--blue);color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+.tc-links{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.tc-links a{font-size:13px;font-weight:600;text-decoration:none;padding:4px 10px;border-radius:999px;border:1px solid var(--blue)}
+.tc-sug{display:flex;gap:6px;overflow-x:auto;padding:8px 12px;border-top:1px solid var(--line);scrollbar-width:thin}
+.tc-sug button{flex:none;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:500 13px Inter,sans-serif;padding:6px 10px;border-radius:999px;cursor:pointer}
+.tc-sug button:hover{border-color:var(--blue)}
+.tc-form{display:flex;gap:8px;padding:10px 12px;border-top:1px solid var(--line)}
+.tc-form input{flex:1}
+.tc-form button{border:0;background:var(--red);color:#fff;font:600 15px Inter,sans-serif;padding:0 16px;border-radius:8px;cursor:pointer;min-height:44px}
 footer{background:var(--coal);color:#c9ced4;font-size:15px}
 footer a{color:#fff;overflow-wrap:anywhere}
 footer h2{color:#fff;font-size:24px}
@@ -156,7 +222,11 @@ footer h2{color:#fff;font-size:24px}
 .timo{max-height:260px;order:-1}
 .calc{grid-template-columns:1fr}
 .guides,.news,.data{grid-template-columns:1fr}
+.countries,.checks,.two,.glos{grid-template-columns:1fr}
 }
+@media(min-width:861px) and (max-width:1100px){.countries,.checks{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.tc{right:0;bottom:0;width:100vw;height:100dvh;border-radius:0;border:0}.tc-btn span{display:none}.tc-btn{padding:4px}}
+@media print{.tc,.tc-btn{display:none}}
 @media(max-width:600px){
 .brand span{display:none}
 table{font-size:13px}th,td{padding:6px 6px}
@@ -173,7 +243,7 @@ table{font-size:13px}th,td{padding:6px 6px}
  <div class="wrap">
   <a class="brand" href="#inicio"><i></i>Timo<span>&nbsp;Vivienda</span></a>
   <nav class="links" aria-label="Secciones">
-   <a href="#videos">Videos</a><a href="#hipoteca">Hipoteca</a><a href="#alquilar-o-comprar">Alquilar o comprar</a><a href="#guias">Guías</a><a href="#noticias">Noticias</a><a href="#datos">Datos</a><a href="#aviso">Aviso legal</a>
+   <a href="#videos">Videos</a><a href="#hipoteca">Hipoteca</a><a href="#alquilar-o-comprar">Alquilar o comprar</a><a href="#calculadoras">Calculadoras</a><a href="#guias">Guías</a><a href="#aprende">Aprende</a><a href="#noticias">Noticias</a><a href="#datos">Datos</a><a href="#aviso">Aviso legal</a>
   </nav>
  </div>
 </header>
@@ -187,7 +257,9 @@ table{font-size:13px}th,td{padding:6px 6px}
     <li>Mira los últimos videos de Timo, del más nuevo al más viejo.</li>
     <li>Calcula tu cuota de hipoteca y mira cuánto se va en intereses.</li>
     <li>Compara alquilar contra comprar con tus propios números.</li>
-    <li>Lee guías simples, noticias de la semana y datos con su fuente.</li>
+    <li>Calcula los gastos de compra, cuánto te pueden prestar y cuánto rinde una propiedad en alquiler.</li>
+    <li>Aprende con el glosario, los gastos y requisitos de cada país y la checklist para visitar una vivienda.</li>
+    <li>Lee guías simples, noticias de la semana y datos con su fuente, o pregúntale a Timo en el chat.</li>
    </ul>
    <div class="btns">
     <a class="btn red" href="https://www.youtube.com/channel/UCHcISerlF9ULzIUN2ap3bew" target="_blank" rel="noopener"><span class="play"></span>Ver el canal en YouTube</a>
@@ -296,8 +368,110 @@ table{font-size:13px}th,td{padding:6px 6px}
  </div>
 </section>
 
+<!-- CALCULADORAS EXTRA -->
+<section class="band" id="calculadoras">
+ <div class="wrap">
+  <h2>Más calculadoras</h2>
+  <p class="lead">Tres cuentas que conviene hacer antes de comprar o de invertir. Todo se calcula en tu navegador; no se guarda ni se envía nada.</p>
+  <div class="calcs">
+
+   <div id="calc-gastos">
+    <h3>Gastos de compra</h3>
+    <p class="lead">Cuánto dinero necesitas además del precio: impuestos, escribano o notario, registro y comisión. Elige un país para cargar valores de referencia y ajústalos a tu caso.</p>
+    <div class="calc">
+     <form class="inputs" id="fG" autocomplete="off">
+      <label>País de referencia<select id="gPais">
+       <option value="uy">Uruguay</option><option value="ar">Argentina (CABA)</option><option value="es">España (vivienda usada)</option><option value="esn">España (vivienda nueva)</option><option value="mx">México</option><option value="cl">Chile</option><option value="co">Colombia</option><option value="libre">Otro (completo yo)</option>
+      </select></label>
+      <div class="row2">
+       <label>Precio de la vivienda<input id="gP" type="number" min="0" step="1000" value="150000" inputmode="decimal"></label>
+       <label>Ahorro inicial (% del precio)<input id="gEnt" type="number" min="0" max="100" step="1" value="20" inputmode="decimal"></label>
+      </div>
+      <div class="row2">
+       <label>Impuestos de la compra (%)<input id="gImp" type="number" min="0" max="30" step="0.05" inputmode="decimal"></label>
+       <label>Escribano, notario y registro (%)<input id="gEsc" type="number" min="0" max="20" step="0.05" inputmode="decimal"></label>
+      </div>
+      <div class="row2">
+       <label>Comisión inmobiliaria (%)<input id="gCom" type="number" min="0" max="20" step="0.05" inputmode="decimal"></label>
+       <label>Otros gastos (%)<input id="gOtr" type="number" min="0" max="30" step="0.05" inputmode="decimal"></label>
+      </div>
+      <label>Impuesto sobre el préstamo (% del préstamo)<input id="gPre" type="number" min="0" max="10" step="0.05" inputmode="decimal"></label>
+      <p class="note" id="gNota" style="margin:0"></p>
+     </form>
+     <div>
+      <div class="kpis" id="gK"></div>
+      <div class="duo" id="gDuo"></div>
+      <div class="explain" id="gX"></div>
+      <p class="srcs" id="gSrc"></p>
+     </div>
+    </div>
+   </div>
+
+   <div id="calc-capacidad">
+    <h3>¿Cuánto me pueden prestar según mi sueldo?</h3>
+    <p class="lead">Los bancos miran qué parte de tu ingreso se llevaría la cuota. Pon tu ingreso neto y verás la cuota máxima, el préstamo y el precio de vivienda que te corresponden con esa regla.</p>
+    <div class="calc">
+     <form class="inputs" id="fC" autocomplete="off">
+      <div class="row2">
+       <label>Ingreso neto mensual del hogar<input id="cIng" type="number" min="0" step="50" value="2000" inputmode="decimal"></label>
+       <label>Otras deudas por mes<input id="cDeu" type="number" min="0" step="10" value="0" inputmode="decimal"></label>
+      </div>
+      <div class="row2">
+       <label>Máximo del ingreso para cuotas (%)<input id="cEsf" type="number" min="1" max="100" step="1" value="30" inputmode="decimal"></label>
+       <label>Parte que financia el banco (%)<input id="cFin" type="number" min="1" max="100" step="1" value="80" inputmode="decimal"></label>
+      </div>
+      <div class="row2">
+       <label>Tasa anual (%)<input id="cTasa" type="number" min="0" max="60" step="0.1" value="3.5" inputmode="decimal"></label>
+       <label>Plazo (años)<input id="cPlazo" type="number" min="1" max="40" step="1" value="30" inputmode="numeric"></label>
+      </div>
+      <label>Gastos de compra estimados (% del precio)<input id="cGas" type="number" min="0" max="30" step="0.5" value="10" inputmode="decimal"></label>
+      <p class="note" style="margin:0">Referencias: en España se suele recomendar que la cuota no pase del 30% al 35% de los ingresos netos y los bancos financian hasta el 80% del valor; en Chile se habla de un dividendo de hasta 25% a 30% del ingreso y un pie de al menos 20%. Las otras deudas (tarjetas, auto, préstamos) se restan de la cuota máxima.</p>
+     </form>
+     <div>
+      <div class="kpis" id="cK"></div>
+      <div class="explain" id="cX"></div>
+      <p class="srcs">Fuentes: <a href="https://www.ondavasca.com/tu-hipoteca-no-deberia-superar-este-porcentaje-de-tu-sueldo-segun-el-banco-de-espana/" target="_blank" rel="noopener">Onda Vasca: la hipoteca no debería superar el 30% del sueldo (17/09/2025)</a> · <a href="https://www.consumer.es/vivienda/3-consejos-para-saber-si-te-puedes-permitir-una-casa.html" target="_blank" rel="noopener">Consumer: 35% del sueldo y financiación del 80%</a> · <a href="https://www.bci.cl/personas/con-letra-grande/post/como-comprar-una-casa-en-chile" target="_blank" rel="noopener">BCI: cómo comprar una casa en Chile (31/03/2026)</a></p>
+     </div>
+    </div>
+   </div>
+
+   <div id="calc-rentabilidad">
+    <h3>Rentabilidad de alquilar una propiedad</h3>
+    <p class="lead">Para quien compra para alquilar, a largo plazo o por noches (tipo Airbnb). Mira cuánto rinde por año, después de comisiones y gastos, y en cuántos años recuperarías lo invertido.</p>
+    <div class="calc">
+     <form class="inputs" id="fY" autocomplete="off">
+      <div class="seg" role="group" aria-label="Tipo de alquiler">
+       <button type="button" id="yLargo" aria-pressed="true">Largo plazo</button>
+       <button type="button" id="yCorto" aria-pressed="false">Por noches</button>
+      </div>
+      <div class="row2">
+       <label>Precio de compra<input id="yPrecio" type="number" min="0" step="1000" value="150000" inputmode="decimal"></label>
+       <label>Gastos de compra (%)<input id="yGc" type="number" min="0" max="30" step="0.5" value="7" inputmode="decimal"></label>
+      </div>
+      <div class="row2">
+       <label id="yAlqL">Alquiler mensual<input id="yAlq" type="number" min="0" step="10" value="700" inputmode="decimal"></label>
+       <label>Ocupación (% del año)<input id="yOcu" type="number" min="0" max="100" step="1" value="92" inputmode="decimal"></label>
+      </div>
+      <div class="row2">
+       <label>Comisión de administración o plataforma (%)<input id="yCom" type="number" min="0" max="60" step="0.5" value="0" inputmode="decimal"></label>
+       <label>Gastos fijos por año<input id="yGas" type="number" min="0" step="50" value="1800" inputmode="decimal"></label>
+      </div>
+      <p class="note" style="margin:0" id="yNota">Gastos fijos: impuestos de la propiedad, gastos comunes o expensas que paga el dueño, seguro y mantenimiento. Ocupación: 92% equivale a un mes vacío por año entre inquilinos. No incluye impuestos sobre la renta ni la hipoteca.</p>
+     </form>
+     <div>
+      <div class="kpis" id="yK"></div>
+      <div class="explain" id="yX"></div>
+     </div>
+    </div>
+   </div>
+
+  </div>
+  <div class="cta"><img class="pose" src="img/P073_Con_una_calculadora.webp" alt="Timo con una calculadora" width="90" height="160" loading="lazy"><p>Los números son el primer paso. En el canal Timo explica qué hay detrás de cada cuenta, con ejemplos de toda Latinoamérica y España.</p><a class="btn red" href="https://www.youtube.com/channel/UCHcISerlF9ULzIUN2ap3bew/videos" target="_blank" rel="noopener"><span class="play"></span>Ver videos de Timo</a><a class="btn ghost" href="https://www.youtube.com/channel/UCHcISerlF9ULzIUN2ap3bew?sub_confirmation=1" target="_blank" rel="noopener">Suscribite</a></div>
+ </div>
+</section>
+
 <!-- GUIAS -->
-<section class="band" id="guias">
+<section class="band alt" id="guias">
  <div class="wrap">
   <h2>Guías</h2>
   <p class="lead">Cuatro guías cortas para entender lo básico antes de firmar nada. Las reglas cambian según el país: confirma siempre con un escribano, abogado o tu banco.</p>
@@ -354,6 +528,203 @@ table{font-size:13px}th,td{padding:6px 6px}
    </article>
   </div>
   <div class="cta"><img class="pose" src="img/P166_Frente_a_una_pizarra.webp" alt="Timo frente a una pizarra" width="90" height="160" loading="lazy"><p>Cada guía tiene su versión animada: Timo explica hipotecas, fideicomisos y alquileres en pocos minutos.</p><a class="btn red" href="https://www.youtube.com/channel/UCHcISerlF9ULzIUN2ap3bew/videos" target="_blank" rel="noopener"><span class="play"></span>Ver las explicaciones</a><a class="btn ghost" href="https://www.youtube.com/channel/UCHcISerlF9ULzIUN2ap3bew?sub_confirmation=1" target="_blank" rel="noopener">Suscribite</a></div>
+ </div>
+</section>
+
+<!-- APRENDE -->
+<section class="band" id="aprende">
+ <div class="wrap">
+  <h2>Aprende con Timo</h2>
+  <p class="lead">Lo que conviene saber antes de comprar o alquilar en Uruguay, Argentina, España, México, Chile y Colombia. Cada cifra tiene su fuente; las reglas cambian, así que confírmalas con un profesional antes de firmar.</p>
+  <nav class="subnav" aria-label="Temas de Aprende">
+   <a href="#gastos-compra">Gastos de compra por país</a><a href="#requisitos-alquiler">Requisitos para alquilar</a><a href="#checklist">Checklist de visita</a><a href="#errores">Errores comunes</a><a href="#contrato">Cómo leer un contrato</a><a href="#glosario">Glosario A-Z</a><a href="#faq">Preguntas frecuentes</a>
+  </nav>
+
+  <div class="block" id="gastos-compra">
+   <h3>Gastos de compra por país</h3>
+   <p class="lead">Además del precio, quien compra paga impuestos, escribano o notario, registro y a veces comisión. Esto es lo que dicen las fuentes de cada país. Puedes probar los números en la <a href="#calc-gastos">calculadora de gastos de compra</a>.</p>
+   <div class="countries">
+    <article class="country"><h4><i></i>Uruguay</h4><ul>
+     <li><b>ITP:</b> 2% para quien compra y 2% para quien vende, calculado sobre el valor real que fija Catastro (suele ser menor que el precio de mercado).</li>
+     <li><b>Escribano:</b> alrededor del 3% del valor, y además cerca de 0,5% en timbres e impuestos de registro y entre 300 y 800 dólares de tasas y certificados.</li>
+     <li><b>Inmobiliaria:</b> 3% más IVA.</li>
+     <li>Si pides un préstamo, la escribanía de la hipoteca cobra aparte.</li>
+    </ul><p class="src">Fuentes: <a href="https://www.impo.com.uy/bases/todgi/19-1996/1" target="_blank" rel="noopener">IMPO: Impuesto a las Trasmisiones Patrimoniales (art. 4 y 6)</a> · <a href="https://www.infocasas.com.uy/blog/noticias/los-gastos-de-comprar-una-vivienda-que-es-cuanto-cuesta-recomendaciones-y-mas/" target="_blank" rel="noopener">InfoCasas: los gastos de comprar una vivienda</a></p></article>
+    <article class="country"><h4><i></i>Argentina</h4><ul>
+     <li><b>Total en CABA:</b> entre 5% y 8% adicional al precio para quien compra.</li>
+     <li><b>Provincia de Buenos Aires:</b> entre 8% y 12% adicional.</li>
+     <li><b>Con hipoteca:</b> entre 1,5% y 3% extra.</li>
+     <li><b>Quién paga qué (costumbre en CABA):</b> el comprador paga escribano, certificados, registro, parte de sellos y su comisión; el vendedor, el estudio de títulos, los libres de deuda, su parte de sellos y su comisión. La vivienda única puede estar exenta de sellos.</li>
+    </ul><p class="src">Fuente: <a href="https://www.iprofesional.com/realestate/455498-cuales-son-los-gastos-que-aparecen-al-comprar-una-propiedad-y-cuanto-terminan-sumando" target="_blank" rel="noopener">iProfesional: los gastos que aparecen al comprar una propiedad (31/05/2026)</a></p></article>
+    <article class="country"><h4><i></i>España</h4><ul>
+     <li><b>Vivienda usada:</b> Impuesto de Transmisiones Patrimoniales (ITP), que fija cada comunidad autónoma: entre el 4% y el 10%.</li>
+     <li><b>Vivienda nueva:</b> IVA del 10% (4% en vivienda protegida de régimen especial) más Actos Jurídicos Documentados (AJD), entre 0,5% y 1,5% según la comunidad.</li>
+     <li><b>Notaría:</b> entre 600 y 1.000 euros; <b>Registro:</b> entre 400 y 700 euros para una vivienda de precio medio (Comunidad de Madrid).</li>
+     <li><b>Hipoteca:</b> la notaría, el registro y el AJD del préstamo los paga el banco; la tasación la pagas tú.</li>
+     <li>La comisión de la inmobiliaria, en principio, la asume quien vende, salvo pacto distinto. La plusvalía municipal corresponde al vendedor.</li>
+    </ul><p class="src">Fuentes: <a href="https://www.comunidad.madrid/consumo/quiero-comprarme-vivienda-gastos-tengo-afrontar" target="_blank" rel="noopener">Comunidad de Madrid: qué gastos tengo que afrontar (act. 03/11/2026)</a> · <a href="https://www.consumer.es/vivienda/gastos-por-compra-de-vivienda.html" target="_blank" rel="noopener">Consumer: gastos por compra de vivienda</a></p></article>
+    <article class="country"><h4><i></i>México</h4><ul>
+     <li><b>Gastos de escrituración:</b> suelen ser entre 4% y 7% del valor de la vivienda. Ejemplo: una casa de 3 millones de pesos puede sumar entre 120.000 y 210.000 pesos.</li>
+     <li><b>ISAI:</b> el impuesto sobre adquisición de inmuebles es el gasto más grande y su tasa cambia de un estado a otro.</li>
+     <li>Con crédito, el banco puede incluir parte de estos gastos en el financiamiento. Infonavit y Fovissste tienen esquemas que reducen parte de los gastos notariales.</li>
+    </ul><p class="src">Fuente: <a href="https://politica.expansion.mx/mexico/2026/07/21/costo-escritura-casa-descuentos-2026" target="_blank" rel="noopener">Expansión Política: costo de escriturar una casa en 2026 (21/07/2026)</a></p></article>
+    <article class="country"><h4><i></i>Chile</h4><ul>
+     <li><b>Impuesto de timbres y estampillas:</b> se paga sobre el crédito, no sobre el precio: 0,8% del crédito, o 0,2% si la vivienda está acogida al DFL 2 (nota de 2021).</li>
+     <li><b>Conservador de Bienes Raíces:</b> la inscripción cuesta aproximadamente el 1% de la propiedad.</li>
+     <li>También se pagan tasación, estudio de títulos, borrador de escritura y notaría, todos de cargo del cliente. Pueden sumarse al crédito si el total no supera el 80% de la tasación.</li>
+     <li>Desde el 1 de diciembre de 2026 la primera venta de ciertas viviendas nuevas no paga IVA (ver <a href="#noticias">Noticias</a>).</li>
+    </ul><p class="src">Fuentes: <a href="https://www.cmfchile.cl/educa/621/w3-article-967.html" target="_blank" rel="noopener">CMF Educa: preguntas frecuentes sobre costos del crédito hipotecario</a> · <a href="https://www.df.cl/df-mas/como-cuido-mis-lucas/antes-del-credito-hipotecario-que-otros-gastos-hay-que-pagar" target="_blank" rel="noopener">Diario Financiero: otros gastos antes del crédito hipotecario (01/04/2021)</a></p></article>
+    <article class="country"><h4><i></i>Colombia</h4><ul>
+     <li><b>Impuesto de registro (beneficencia):</b> entre 0,5% y 1%, según el departamento; lo paga normalmente el comprador.</li>
+     <li><b>Derechos notariales:</b> 3 por mil del valor, normalmente pagados mitad y mitad.</li>
+     <li><b>Derechos de registro:</b> entre 7,55 y 11,04 por mil según el valor, a cargo del comprador.</li>
+     <li><b>Impuesto de timbre:</b> solo en inmuebles de valor alto (desde 20.000 UVT), con tasas de 1,5% o 3% sobre el excedente; las partes acuerdan quién lo paga. Datos de 2023.</li>
+    </ul><p class="src">Fuente: <a href="https://cms.law/es/col/publication/costos-que-deberia-tener-en-cuenta-a-la-hora-de-comprar-o-vender-un-inmueble-en-colombia" target="_blank" rel="noopener">CMS Rodríguez-Azuero: costos al comprar o vender un inmueble en Colombia (16/03/2023)</a></p></article>
+   </div>
+  </div>
+
+  <div class="block" id="requisitos-alquiler">
+   <h3>Requisitos para alquilar por país</h3>
+   <p class="lead">Qué te pueden pedir para alquilar: garantía, depósito, ingresos y documentos. Lo que no está en la ley se negocia, así que pregunta y compara.</p>
+   <div class="countries">
+    <article class="country"><h4><i></i>Uruguay</h4><ul>
+     <li><b>Fondo de Garantía de Alquiler (MVOT):</b> para hogares con ingresos formales netos de 15 a 100 UR, al menos 3 meses de ingresos continuos y sin vivienda propia en el mismo departamento. Cubre alquileres de hasta 18 UR (21 UR en viviendas promovidas).</li>
+     <li>Con esa garantía, inquilino y propietario pagan cada uno a la Contaduría General de la Nación una comisión mensual del 3% del alquiler.</li>
+     <li>Piden recibos de sueldo de los últimos 3 meses, historia laboral y comprobantes de gastos fijos del hogar.</li>
+     <li>Muchos contratos se reajustan con el índice que publica la Caja Notarial.</li>
+    </ul><p class="src">Fuentes: <a href="https://www.gub.uy/ministerio-vivienda-ordenamiento-territorial/politicas-y-gestion/garantia-alquiler" target="_blank" rel="noopener">MVOT: garantía de alquiler</a> · <a href="https://www.cajanotarial.org.uy/innovaportal/v/3481/1/innova.front/indice-de-reajuste-de-alquileres.html" target="_blank" rel="noopener">Caja Notarial: índice de reajuste de alquileres</a></p></article>
+    <article class="country"><h4><i></i>Argentina</h4><ul>
+     <li><b>Ejemplo real de costos de entrada</b> para un dos ambientes de $700.000 por mes en CABA: dos meses de depósito ($1.400.000), un mes adelantado ($700.000) y un seguro de caución de $840.000 (5% del valor total del contrato). Total: unos $3.000.000.</li>
+     <li>Con garantía propietaria en lugar del seguro, la entrada baja a unos $2.100.000.</li>
+     <li>En provincia de Buenos Aires se suma la comisión inmobiliaria: unos $3.276.000 en total para el mismo ejemplo.</li>
+     <li>El depósito y la cantidad de meses se pueden negociar.</li>
+    </ul><p class="src">Fuente: <a href="https://www.iprofesional.com/realestate/457479-cuanta-plata-se-necesita-en-total-para-alquilar-un-departamento-de-700000-pesos" target="_blank" rel="noopener">iProfesional: cuánta plata se necesita para alquilar (19/06/2026)</a></p></article>
+    <article class="country"><h4><i></i>España</h4><ul>
+     <li><b>Fianza legal:</b> una mensualidad de renta en vivienda.</li>
+     <li><b>Garantía adicional:</b> como máximo dos mensualidades más (depósito, aval o seguro). En vivienda habitual el total no puede pasar de tres meses; lo que exceda es nulo y se puede reclamar.</li>
+     <li>En la mayoría de las comunidades el propietario debe depositar la fianza en un organismo público. Al terminar, tiene un mes para devolverla; después debe intereses.</li>
+     <li>La suba anual sin acuerdo está limitada al 2% hasta fines de 2027 y el inquilino al día puede pedir una prórroga de hasta dos años (decreto convalidado en noviembre de 2026).</li>
+    </ul><p class="src">Fuentes: <a href="https://www.ocu.org/vivienda-y-energia/comprar-vender-alquilar/consejos/fianza-alquiler" target="_blank" rel="noopener">OCU: la fianza del alquiler (01/04/2026)</a> · <a href="https://www.elespanol.com/sociedad/20261010/vigor-propietario-vivienda-no-podra-exigir-meses-garantia-adicional-fianza/1003744413888_0.html" target="_blank" rel="noopener">El Español: máximo dos meses de garantía adicional (10/10/2026)</a> · <a href="https://www.infobae.com/espana/2026/12/04/si-vives-de-alquiler-la-prorroga-de-hasta-dos-anos-y-el-tope-del-2-siguen-vigentes-aunque-el-pp-quiera-derogar-el-decreto/" target="_blank" rel="noopener">Infobae: prórroga y tope del 2% (04/12/2026)</a></p></article>
+    <article class="country"><h4><i></i>México</h4><ul>
+     <li><b>Depósito:</b> generalmente un mes de renta.</li>
+     <li><b>Póliza jurídica:</b> cuesta entre 30% y 50% de una renta mensual y la paga el inquilino.</li>
+     <li><b>Aval con inmueble:</b> cada vez más difícil de conseguir; existen plataformas digitales de garantía que revisan ingresos y buró de crédito.</li>
+     <li>Te piden identificación oficial, comprobantes de ingresos y referencias. El contrato debe ser por escrito.</li>
+    </ul><p class="src">Fuente: <a href="https://expansion.mx/finanzas-personales/2025/10/14/rentar-por-primera-vez-guia-de-todo-lo-que-debes-saber" target="_blank" rel="noopener">Expansión: rentar por primera vez, guía (18/10/2025)</a></p></article>
+    <article class="country"><h4><i></i>Chile</h4><ul>
+     <li><b>Ingresos:</b> por lo general se exige ganar al menos tres veces el valor del arriendo.</li>
+     <li><b>Codeudor solidario:</b> muchas corredoras y dueños lo piden, y debe cumplir los mismos requisitos.</li>
+     <li><b>Ley Devuélveme mi casa:</b> desde 2022 existe un juicio rápido de cobro; si el arrendatario no paga ni se opone en 10 días, se ordena el pago y el desalojo.</li>
+    </ul><p class="src">Fuentes: <a href="https://www.24horas.cl/actualidad/economia/estas-buscando-tu-proximo-hogar-conoce-los-requisitos-para-arrendar" target="_blank" rel="noopener">24horas: requisitos para arrendar (11/10/2023)</a> · <a href="https://www.biobiochile.cl/noticias/servicios/explicado/2024/05/25/amp/asi-funciona-la-ley-devuelveme-mi-casa-exige-a-arrendatarios-a-desalojar-arriendos-por-deudas-impagas.shtml" target="_blank" rel="noopener">BioBioChile: así funciona la ley Devuélveme mi casa (25/05/2024)</a></p></article>
+    <article class="country"><h4><i></i>Colombia</h4><ul>
+     <li><b>Depósitos prohibidos:</b> la Ley 820 de 2003 (art. 16) no permite exigir depósitos en dinero para garantizar el contrato de arriendo de vivienda.</li>
+     <li>La única garantía permitida es la de servicios públicos, que se paga a la empresa de servicios y no al arrendador.</li>
+     <li>En su lugar se usan pólizas o seguros de arrendamiento. Si te cobraron un depósito, puedes quejarte ante la alcaldía.</li>
+    </ul><p class="src">Fuentes: <a href="https://www.portafolio.co/mis-finanzas/vivienda/es-ilegal-que-pidan-deposito-si-va-a-tomar-un-inmueble-en-arriendo-lo-que-debe-saber-628910" target="_blank" rel="noopener">Portafolio: es ilegal que pidan depósito (03/05/2025)</a> · <a href="https://www.fincaraiz.com.co/blog/depositos-de-arriendo/" target="_blank" rel="noopener">Fincaraíz: depósitos de arriendo</a></p></article>
+   </div>
+  </div>
+
+  <div class="block" id="checklist">
+   <h3>Checklist para visitar una vivienda</h3>
+   <p class="lead">Llévala en el celular y marca cada punto durante la visita. Las marcas quedan guardadas solo en este dispositivo.</p>
+   <div class="checks" id="checks">
+    <fieldset><legend>Dentro de la vivienda</legend>
+     <label><input type="checkbox">Manchas de humedad, moho o pintura nueva solo en una pared</label>
+     <label><input type="checkbox">Grietas en paredes, techos y encuentros con ventanas</label>
+     <label><input type="checkbox">Abrir canillas: presión, agua caliente y desagües</label>
+     <label><input type="checkbox">Probar enchufes, luces y mirar el tablero eléctrico</label>
+     <label><input type="checkbox">Ventilación del gas y estado del calefón o caldera</label>
+     <label><input type="checkbox">Puertas y ventanas: cierran bien y no entra aire</label>
+     <label><input type="checkbox">Luz natural y orientación (dónde da el sol)</label>
+     <label><input type="checkbox">Ruido con las ventanas cerradas y abiertas</label>
+    </fieldset>
+    <fieldset><legend>Edificio y barrio</legend>
+     <label><input type="checkbox">Monto de gastos comunes o expensas y qué incluyen</label>
+     <label><input type="checkbox">Estado de ascensor, azotea, fachada y áreas comunes</label>
+     <label><input type="checkbox">Obras grandes votadas o pendientes en el edificio</label>
+     <label><input type="checkbox">Transporte, comercios, escuelas y centros de salud cerca</label>
+     <label><input type="checkbox">Volver de noche y en otro día de la semana</label>
+     <label><input type="checkbox">Hablar con algún vecino sobre el edificio</label>
+    </fieldset>
+    <fieldset><legend>Papeles y dinero</legend>
+     <label><input type="checkbox">Quien muestra es el dueño o una inmobiliaria real</label>
+     <label><input type="checkbox">Deudas de impuestos, servicios y gastos comunes al día</label>
+     <label><input type="checkbox">Los planos y permisos coinciden con lo construido</label>
+     <label><input type="checkbox">Precio por metro cuadrado comparado con la zona</label>
+     <label><input type="checkbox">Costo total: precio o alquiler, gastos, garantía y mudanza</label>
+     <label><input type="checkbox">No pagar ninguna reserva sin contrato ni recibo</label>
+    </fieldset>
+   </div>
+   <div class="progress"><span id="ckTxt">0 de 20 revisados</span><div class="track"><div class="fill" id="ckBar"></div></div><button type="button" class="btn small" id="ckReset">Empezar de nuevo</button></div>
+  </div>
+
+  <div class="block" id="errores">
+   <h3>Errores comunes</h3>
+   <div class="two">
+    <article class="guide"><h3 style="margin-top:0">Al comprar</h3><ul>
+     <li><b>Mirar solo la cuota.</b> Lo que importa es el costo total: intereses, seguros, comisiones y gastos de compra.</li>
+     <li><b>No calcular los gastos de compra.</b> Según el país pueden sumar varios puntos del precio y se pagan al contado.</li>
+     <li><b>Quedarse sin colchón.</b> Usar todo el ahorro en la entrada deja sin margen para arreglos, mudanza o un mes malo.</li>
+     <li><b>No comparar bancos.</b> Pequeñas diferencias de tasa se vuelven mucho dinero en 20 o 30 años.</li>
+     <li><b>Firmar una reserva sin condiciones.</b> Pide que diga qué pasa con la seña si el banco no aprueba el crédito.</li>
+     <li><b>Saltarse el estudio de títulos.</b> Deudas, embargos o problemas de herencia pueden pasar al nuevo dueño o frenar la venta.</li>
+    </ul></article>
+    <article class="guide"><h3 style="margin-top:0">Al alquilar</h3><ul>
+     <li><b>Pagar sin ver.</b> Las estafas con fotos copiadas de otros avisos son frecuentes.</li>
+     <li><b>No leer el ajuste.</b> Revisa cada cuánto y con qué índice sube el alquiler.</li>
+     <li><b>No dejar constancia del estado.</b> Fotos con fecha e inventario al entrar evitan descuentos injustos del depósito al salir.</li>
+     <li><b>Pagar en efectivo sin recibo.</b> Usa transferencia o pide recibo firmado.</li>
+     <li><b>No sumar los costos de entrada.</b> Depósito, mes adelantado, garantía y comisión pueden ser varios alquileres juntos.</li>
+     <li><b>Aceptar cobros prohibidos.</b> Infórmate de lo que la ley de tu país permite pedir; en <a href="#requisitos-alquiler">requisitos para alquilar</a> tienes ejemplos.</li>
+    </ul></article>
+   </div>
+  </div>
+
+  <div class="block" id="contrato">
+   <h3>Cómo leer un contrato</h3>
+   <p class="lead">Antes de firmar, busca estas partes y que cada una esté clara. Si algo no se entiende, pregunta y pide que se escriba mejor.</p>
+   <div class="two">
+    <article class="guide"><h3 style="margin-top:0">Contrato de alquiler</h3><ol>
+     <li><b>Partes:</b> nombres y documentos; quien firma como dueño debe poder probarlo.</li>
+     <li><b>Inmueble:</b> dirección exacta, qué incluye (cochera, depósito, muebles) e inventario.</li>
+     <li><b>Plazo:</b> inicio, fin, renovación y aviso para irse antes.</li>
+     <li><b>Precio y ajuste:</b> monto, moneda, fecha de pago, índice y frecuencia del ajuste.</li>
+     <li><b>Gastos:</b> quién paga impuestos, gastos comunes o expensas, servicios y arreglos.</li>
+     <li><b>Garantía y depósito:</b> cuánto, cómo y cuándo se devuelve.</li>
+     <li><b>Rescisión y multas:</b> qué pasa si alguna parte no cumple.</li>
+    </ol></article>
+    <article class="guide"><h3 style="margin-top:0">Reserva o compromiso de compra</h3><ol>
+     <li><b>Precio y forma de pago:</b> cuánto se paga ahora, cuánto al escriturar y en qué moneda.</li>
+     <li><b>Seña o arras:</b> qué parte se pierde o se devuelve, y en qué casos.</li>
+     <li><b>Condición del crédito:</b> si dependes de un préstamo, que la operación se cancele sin multa si no lo aprueban.</li>
+     <li><b>Fecha de escritura</b> y quién elige al escribano o notario.</li>
+     <li><b>Deudas:</b> el vendedor entrega la vivienda libre de deudas, embargos y ocupantes.</li>
+     <li><b>Gastos:</b> qué paga cada parte, según la costumbre del país.</li>
+     <li><b>Entrega:</b> fecha, estado y qué se queda en la vivienda.</li>
+    </ol></article>
+   </div>
+  </div>
+
+  <div class="block" id="glosario">
+   <h3>Glosario inmobiliario A-Z</h3>
+   <p class="lead">Las palabras que aparecen al comprar, alquilar o pedir una hipoteca. Entre paréntesis, el país donde se usa cuando no es común a todos.</p>
+   <div class="glos-top"><input id="glBuscar" type="search" placeholder="Buscar una palabra" aria-label="Buscar en el glosario"><div class="letters" id="glLetras"></div></div>
+   <dl class="glos" id="glLista"></dl>
+   <p class="note" id="glVacio" hidden>No hay términos con esa palabra. Prueba preguntarle a Timo en el chat.</p>
+  </div>
+
+  <div class="block faq" id="faq">
+   <h3>Preguntas frecuentes</h3>
+   <details><summary>¿Qué parte de mi sueldo puede ir a la cuota de la hipoteca?</summary><p>En España la referencia habitual es que las cuotas no pasen del 30% al 35% de los ingresos netos; en Chile se habla de 25% a 30%. Pruébalo en la <a href="#calc-capacidad">calculadora de cuánto me pueden prestar</a>. Fuentes en esa sección.</p></details>
+   <details><summary>¿Cuánto tengo que ahorrar antes de comprar?</summary><p>La entrada (la parte que el banco no financia, que suele ser al menos un 20%) más los gastos de compra de tu país. La <a href="#calc-gastos">calculadora de gastos de compra</a> suma las dos cosas.</p></details>
+   <details><summary>¿Por qué al principio de la hipoteca pago casi todo interés?</summary><p>Porque el interés se calcula sobre lo que todavía debes, y al principio debes casi todo. Con el sistema francés la cuota es igual, así que a medida que baja la deuda, cada mes va más dinero a capital. Lo ves en el <a href="#hipoteca">gráfico de la calculadora de hipoteca</a>.</p></details>
+   <details><summary>¿Conviene un crédito en UI o UVA?</summary><p>La tasa es más baja, pero la deuda y la cuota suben con la inflación. Funciona bien si tu sueldo sube al mismo ritmo; si la inflación le gana a tu sueldo, la cuota pesa cada vez más. Simúlalo en la <a href="#hipoteca">calculadora en modo UI / UVA</a>.</p></details>
+   <details><summary>¿Me pueden pedir depósito para alquilar?</summary><p>Depende del país: en España la fianza legal es un mes y la garantía adicional tiene tope; en Colombia la ley no permite depósitos para garantizar el arriendo. Mira los detalles y fuentes en <a href="#requisitos-alquiler">requisitos para alquilar</a>.</p></details>
+   <details><summary>¿Qué es mejor, alquilar o comprar?</summary><p>No hay una respuesta única: depende del precio, del alquiler, de la tasa y de cuánto suben las cosas. La <a href="#alquilar-o-comprar">calculadora de alquilar o comprar</a> compara cuánto patrimonio tendrías en cada caso.</p></details>
+   <details><summary>¿Cuánto rinde comprar para alquilar?</summary><p>Divide lo que te queda por año (alquiler cobrado menos comisiones y gastos) por todo lo que pusiste (precio más gastos de compra). Hazlo con tus números en la <a href="#calc-rentabilidad">calculadora de rentabilidad</a>.</p></details>
+   <details><summary>¿La información de esta web es asesoramiento?</summary><p>No. Es contenido educativo. Antes de decidir, consulta con un escribano, notario, abogado, asesor o tu banco, y revisa que las reglas sigan vigentes.</p></details>
+  </div>
+
  </div>
 </section>
 
@@ -438,6 +809,31 @@ function alquilarOComprar(p){
   }
   const netoC = valor-saldo+invC, netoA = invA;
   return {cuota:c,valorFinal:valor,saldo,netoComprar:netoC,netoAlquilar:netoA,pagadoComprar:pagC,pagadoAlquilar:pagA,intereses,invC,invA,alquilerFinal:alq};
+}
+/* Gastos de compra: porcentajes sobre el precio, salvo el impuesto al préstamo (sobre lo que presta el banco). */
+function gastosCompra(p){
+  const entrada = p.precio*p.entradaPct/100, prestamo = Math.max(p.precio-entrada,0);
+  const impuestos = p.precio*p.impuestosPct/100, escribano = p.precio*p.escribanoPct/100;
+  const comision = p.precio*p.comisionPct/100, otros = p.precio*p.otrosPct/100, impPrestamo = prestamo*p.impPrestamoPct/100;
+  const total = impuestos+escribano+comision+otros+impPrestamo;
+  return {entrada,prestamo,impuestos,escribano,comision,otros,impPrestamo,total,ahorroNecesario:entrada+total,pctTotal:p.precio>0?total/p.precio*100:0};
+}
+/* Capacidad: cuota máxima = ingreso x % - otras deudas; préstamo = valor presente de esa cuota; precio = préstamo / % financiado. */
+function capacidad(p){
+  const cuotaMax = Math.max(p.ingreso*p.esfuerzoPct/100-p.deudas,0);
+  const c1 = cuotaFrancesa(1,p.tasa,Math.round(p.plazo*12));
+  const prestamo = c1>0 ? cuotaMax/c1 : 0;
+  const precio = p.financiaPct>0 ? prestamo/(p.financiaPct/100) : 0;
+  const entrada = precio-prestamo, gastos = precio*p.gastosPct/100;
+  return {cuotaMax,prestamo,precio,entrada,gastos,ahorro:entrada+gastos};
+}
+/* Rentabilidad de alquilar: ingreso anual = alquiler x 12 x ocupación; neto = ingreso - comisión - gastos fijos. */
+function rentabilidad(p){
+  const inversion = p.precio*(1+p.gastosCompraPct/100);
+  const bruto = p.alquilerMensual*12*p.ocupacionPct/100, comision = bruto*p.comisionPct/100;
+  const neto = bruto-comision-p.gastosAnuales;
+  return {inversion,bruto,comision,neto,rentBruta:p.precio>0?bruto/p.precio*100:0,rentNeta:inversion>0?neto/inversion*100:0,
+    anios:neto>0?inversion/neto:Infinity,netoMensual:neto/12};
 }
 /*ENDCALC*/
 
@@ -584,15 +980,170 @@ $("fR").addEventListener("submit",e=>e.preventDefault());
 $("hS").addEventListener("change",calcR);
 
 $("newsList").innerHTML = NOTICIAS.slice().sort((a,b)=>b.fecha.localeCompare(a.fecha)).map(n=>
-  '<article class="item"><div class="meta"><span class="tag">'+esc(n.pais)+'</span><span>'+esc(fmtFecha(n.fecha))+'</span><span>'+esc(n.fuente)+'</span></div><h3>'+esc(n.titulo)+'</h3><p>'+esc(n.texto)+'</p><a href="'+esc(n.url)+'">Leer la nota en '+esc(n.fuente)+'</a></article>').join('');
+  '<article class="item"><div class="meta"><span class="tag">'+esc(n.pais)+'</span><span>'+esc(fmtFecha(n.fecha))+'</span><span>'+esc(n.fuente)+'</span></div><h3>'+esc(n.titulo)+'</h3><p>'+esc(n.texto)+'</p><a href="'+esc(n.url)+'" target="_blank" rel="noopener">Leer la nota en '+esc(n.fuente)+'</a></article>').join('');
 
 $("dataList").innerHTML = DATOS.map(d=>{
   const mx = Math.max(...d.barras.map(b=>b[1]));
   const lab = v=> d.u==="%" ? nf2.format(v).replace(/,00$/,"").replace(/0$/,"")+"%" : (d.u?d.u+" ":"")+nf0.format(v);
   return '<article class="card"><h3>'+esc(d.titulo)+'</h3><div class="big">'+esc(d.big)+'</div><p class="note" style="margin:0">'+esc(d.sub)+'</p><div class="hb">'+
    d.barras.map((b,i)=>'<div><span>'+esc(b[0])+'</span><span class="t"><span class="f'+(i===0?' hi':'')+'" style="display:block;width:'+(b[1]/mx*100).toFixed(1)+'%"></span></span><em>'+esc(lab(b[1]))+'</em></div>').join('')+
-   '</div><p class="src">Fuente: <a href="'+esc(d.url)+'">'+esc(d.fuente)+'</a></p></article>';}).join('');
+   '</div><p class="src">Fuente: <a href="'+esc(d.url)+'" target="_blank" rel="noopener">'+esc(d.fuente)+'</a></p></article>';}).join('');
 
+/* ---- Calculadora de gastos de compra ---- */
+const m0 = v=>nf0.format(Math.round(v));
+const lk = (t,u)=>'<a href="'+esc(u)+'" target="_blank" rel="noopener">'+esc(t)+'</a>';
+const PRESETS = {
+ uy:{imp:2,esc:3.5,com:3,otr:0,pre:0,nota:"ITP: 2% de quien compra, calculado sobre el valor de Catastro (suele ser menor que el precio, así que aquí queda algo alto). Escribano: 3% más 0,5% de timbres y registro. Comisión: 3% más IVA (súmale el IVA).",
+  src:[["IMPO: ITP","https://www.impo.com.uy/bases/todgi/19-1996/1"],["InfoCasas: gastos de comprar","https://www.infocasas.com.uy/blog/noticias/los-gastos-de-comprar-una-vivienda-que-es-cuanto-cuesta-recomendaciones-y-mas/"]]},
+ ar:{imp:0,esc:0,com:0,otr:5,pre:0,nota:"En CABA los gastos de quien compra suman entre 5% y 8% del precio (cargado 5% en Otros). En provincia de Buenos Aires, entre 8% y 12%. Con hipoteca, suma entre 1,5% y 3%.",
+  src:[["iProfesional (31/05/2026)","https://www.iprofesional.com/realestate/455498-cuales-son-los-gastos-que-aparecen-al-comprar-una-propiedad-y-cuanto-terminan-sumando"]]},
+ es:{imp:6,esc:0.5,com:0,otr:0,pre:0,nota:"ITP entre 4% y 10% según la comunidad (cargado 6%). Notaría entre 0,2% y 0,5% y Registro entre 0,1% y 0,25%. La comisión, en principio, la paga quien vende. Los gastos de la hipoteca los paga el banco, salvo la tasación.",
+  src:[["Consumer: gastos por compra de vivienda","https://www.consumer.es/vivienda/gastos-por-compra-de-vivienda.html"],["Comunidad de Madrid","https://www.comunidad.madrid/consumo/quiero-comprarme-vivienda-gastos-tengo-afrontar"]]},
+ esn:{imp:10,esc:0.5,com:0,otr:0.5,pre:0,nota:"IVA del 10% (4% en vivienda protegida de régimen especial). En Otros, el AJD: entre 0,5% y 1,5% según la comunidad (cargado 0,5%). Notaría entre 0,2% y 0,5% y Registro entre 0,1% y 0,25%.",
+  src:[["Consumer: gastos por compra de vivienda","https://www.consumer.es/vivienda/gastos-por-compra-de-vivienda.html"],["Comunidad de Madrid","https://www.comunidad.madrid/consumo/quiero-comprarme-vivienda-gastos-tengo-afrontar"]]},
+ mx:{imp:0,esc:0,com:0,otr:4,pre:0,nota:"Los gastos de escrituración suelen ser entre 4% y 7% del valor (cargado 4% en Otros). El ISAI cambia de un estado a otro; pregunta la tasa de tu municipio.",
+  src:[["Expansión Política (21/07/2026)","https://politica.expansion.mx/mexico/2026/07/21/costo-escritura-casa-descuentos-2026"]]},
+ cl:{imp:0,esc:1,com:0,otr:0,pre:0.8,nota:"Impuesto de timbres: 0,8% del crédito (0,2% si la vivienda es DFL 2). Conservador de Bienes Raíces: aproximadamente 1%. Tasación, estudio de títulos y notaría se cobran aparte, en UF.",
+  src:[["CMF Educa","https://www.cmfchile.cl/educa/621/w3-article-967.html"],["Diario Financiero (2021)","https://www.df.cl/df-mas/como-cuido-mis-lucas/antes-del-credito-hipotecario-que-otros-gastos-hay-que-pagar"]]},
+ co:{imp:1,esc:0.9,com:0,otr:0,pre:0,nota:"Impuesto de registro: 0,5% a 1% según el departamento (cargado 1%). Escribano y registro: la mitad de los derechos notariales de 3 por mil (0,15%) más derechos de registro de 7,55 a 11,04 por mil (cargado 0,75%). Datos de 2023.",
+  src:[["CMS Rodríguez-Azuero (2023)","https://cms.law/es/col/publication/costos-que-deberia-tener-en-cuenta-a-la-hora-de-comprar-o-vender-un-inmueble-en-colombia"]]},
+ libre:{nota:"Completa los porcentajes de tu caso. Pide a tu escribano o notario un presupuesto por escrito.",src:[]}
+};
+function setPais(){
+  const P = PRESETS[$("gPais").value];
+  if ("imp" in P){ $("gImp").value=P.imp; $("gEsc").value=P.esc; $("gCom").value=P.com; $("gOtr").value=P.otr; $("gPre").value=P.pre; }
+  $("gNota").textContent = P.nota;
+  $("gSrc").innerHTML = P.src.length ? "Fuentes: "+P.src.map(s=>lk(s[0],s[1])).join(" · ") : "";
+  calcG();
+}
+function calcG(){
+  const p = {precio:Math.max(num("gP"),0),entradaPct:Math.min(Math.max(num("gEnt"),0),100),impuestosPct:Math.max(num("gImp"),0),escribanoPct:Math.max(num("gEsc"),0),
+    comisionPct:Math.max(num("gCom"),0),otrosPct:Math.max(num("gOtr"),0),impPrestamoPct:Math.max(num("gPre"),0)};
+  const R = gastosCompra(p);
+  $("gK").innerHTML = '<div class="kpi main"><span>Gastos de compra</span><b>'+m0(R.total)+'</b></div><div class="kpi"><span>Sobre el precio</span><b>'+nf2.format(R.pctTotal)+'%</b></div><div class="kpi"><span>Ahorro necesario</span><b>'+m0(R.ahorroNecesario)+'</b></div><div class="kpi"><span>Préstamo</span><b>'+m0(R.prestamo)+'</b></div>';
+  const partes = [["Impuestos",R.impuestos],["Escribano y registro",R.escribano],["Comisión",R.comision],["Otros",R.otros],["Imp. préstamo",R.impPrestamo]].filter(x=>x[1]>0);
+  const mx = Math.max(...partes.map(x=>x[1]),1);
+  $("gDuo").innerHTML = partes.map((x,i)=>'<div class="bar"><span>'+x[0]+'</span><div class="track"><div class="fill" style="width:'+(x[1]/mx*100).toFixed(1)+'%;background:'+(i===0?'var(--red)':'var(--blue)')+'"></div></div><b>'+m0(x[1])+'</b></div>').join('');
+  $("gX").innerHTML = '<p><b>Qué significa:</b> para comprar una vivienda de '+m0(p.precio)+' necesitas tener ahorrados '+m0(R.ahorroNecesario)+': '+m0(R.entrada)+' de entrada y '+m0(R.total)+' de gastos, que casi nunca se financian. El banco te prestaría '+m0(R.prestamo)+'.</p><p class="note">Son valores de referencia. Pide presupuesto a tu escribano o notario y confirma los impuestos vigentes en tu ciudad.</p>';
+}
+$("gPais").addEventListener("change",setPais);
+$("fG").addEventListener("input",e=>{ if(e.target.id!=="gPais") calcG(); });
+$("fG").addEventListener("submit",e=>e.preventDefault());
+
+/* ---- ¿Cuánto me pueden prestar? ---- */
+function calcC(){
+  const p = {ingreso:Math.max(num("cIng"),0),deudas:Math.max(num("cDeu"),0),esfuerzoPct:Math.min(Math.max(num("cEsf"),0),100),tasa:Math.max(num("cTasa"),0),
+    plazo:Math.min(Math.max(Math.round(num("cPlazo")),1),40),financiaPct:Math.min(Math.max(num("cFin"),1),100),gastosPct:Math.max(num("cGas"),0)};
+  const R = capacidad(p);
+  $("cK").innerHTML = '<div class="kpi main"><span>Cuota máxima</span><b>'+m0(R.cuotaMax)+'</b></div><div class="kpi"><span>Préstamo posible</span><b>'+m0(R.prestamo)+'</b></div><div class="kpi"><span>Precio de vivienda</span><b>'+m0(R.precio)+'</b></div><div class="kpi"><span>Ahorro necesario</span><b>'+m0(R.ahorro)+'</b></div>';
+  $("cX").innerHTML = R.cuotaMax<=0 ? '<p><b>Con estos números no queda margen para una cuota.</b> Tus otras deudas ya ocupan todo el porcentaje elegido. Bajar deudas antes de pedir la hipoteca suele ser el primer paso.</p>' :
+   '<p><b>Qué significa:</b> con '+m0(p.ingreso)+' de ingreso y un máximo de '+nf0.format(p.esfuerzoPct)+'%, la cuota no debería pasar de '+m0(R.cuotaMax)+'. A '+nf2.format(p.tasa)+'% y '+p.plazo+' años eso equivale a un préstamo de '+m0(R.prestamo)+'.</p><p>Si el banco financia el '+nf0.format(p.financiaPct)+'%, la vivienda podría costar hasta '+m0(R.precio)+'. Para eso necesitas '+m0(R.entrada)+' de entrada y unos '+m0(R.gastos)+' de gastos de compra: '+m0(R.ahorro)+' en total.</p><p class="note">Cada banco usa sus propias reglas, seguros y tasas. Esto es una primera idea, no una aprobación.</p>';
+}
+$("fC").addEventListener("input",calcC);
+$("fC").addEventListener("submit",e=>e.preventDefault());
+
+/* ---- Rentabilidad ---- */
+let yModo = "largo";
+function calcY(){
+  const corto = yModo==="corto", v = Math.max(num("yAlq"),0);
+  const p = {precio:Math.max(num("yPrecio"),0),gastosCompraPct:Math.max(num("yGc"),0),alquilerMensual:corto?v*365/12:v,
+    ocupacionPct:Math.min(Math.max(num("yOcu"),0),100),comisionPct:Math.min(Math.max(num("yCom"),0),100),gastosAnuales:Math.max(num("yGas"),0)};
+  const R = rentabilidad(p);
+  $("yK").innerHTML = '<div class="kpi main"><span>Rentabilidad neta</span><b>'+nf2.format(R.rentNeta)+'%</b></div><div class="kpi"><span>Rentabilidad bruta</span><b>'+nf2.format(R.rentBruta)+'%</b></div><div class="kpi"><span>Te queda por mes</span><b>'+m0(R.netoMensual)+'</b></div><div class="kpi"><span>Años para recuperar</span><b>'+(isFinite(R.anios)?nf2.format(R.anios).replace(/,?0+$/,""):"Nunca")+'</b></div>';
+  $("yX").innerHTML = '<p><b>Qué significa:</b> invertiste '+m0(R.inversion)+' (precio más gastos de compra). Por año cobras '+m0(R.bruto)+', pagas '+m0(R.comision)+' de comisión y '+m0(p.gastosAnuales)+' de gastos fijos: te quedan '+m0(R.neto)+'.</p><p>La rentabilidad bruta compara lo cobrado con el precio; la neta compara lo que te queda con todo lo invertido. Para decidir, compárala con lo que rendiría ese dinero en otra inversión y con el riesgo de que la propiedad quede vacía.</p><p class="note">Cálculo: neta = (ingreso anual × (1 − comisión) − gastos fijos) / (precio + gastos de compra). No incluye impuestos sobre la renta, financiación ni cambios en el valor de la propiedad. Las reglas para alquilar por noches cambian según la ciudad: confirma que esté permitido.</p>';
+}
+function setY(m){
+  yModo = m; setSeg("yLargo","yCorto",m==="largo");
+  $("yAlqL").firstChild.textContent = m==="largo" ? "Alquiler mensual" : "Precio por noche";
+  if (m==="largo"){ $("yAlq").value=700; $("yOcu").value=92; $("yCom").value=0; $("yGas").value=1800; }
+  else { $("yAlq").value=60; $("yOcu").value=60; $("yCom").value=20; $("yGas").value=3000; }
+  calcY();
+}
+$("yLargo").addEventListener("click",()=>setY("largo"));
+$("yCorto").addEventListener("click",()=>setY("corto"));
+$("fY").addEventListener("input",calcY);
+$("fY").addEventListener("submit",e=>e.preventDefault());
+
+/* ---- Checklist (se guarda solo en este navegador) ---- */
+const ckBoxes = [...document.querySelectorAll("#checks input")];
+function ckUpdate(){
+  const n = ckBoxes.filter(b=>b.checked).length;
+  $("ckTxt").textContent = n+" de "+ckBoxes.length+" revisados";
+  $("ckBar").style.width = (n/ckBoxes.length*100)+"%";
+  try{ localStorage.setItem("timo-checklist",JSON.stringify(ckBoxes.map(b=>b.checked))); }catch(e){}
+}
+try{ const s = JSON.parse(localStorage.getItem("timo-checklist")||"[]"); ckBoxes.forEach((b,i)=>b.checked=!!s[i]); }catch(e){}
+ckBoxes.forEach(b=>b.addEventListener("change",ckUpdate));
+$("ckReset").addEventListener("click",()=>{ ckBoxes.forEach(b=>b.checked=false); ckUpdate(); });
+ckUpdate();
+
+/* ---- Glosario ---- */
+const GLOSARIO = [
+ ["Amortización","","Devolver una deuda de a poco. En una hipoteca, la parte de cada cuota que baja lo que debes (el capital)."],
+ ["Arras","España","Dinero que se entrega al reservar una compra. El contrato dice si se pierde o se devuelve doble cuando alguna parte se echa atrás."],
+ ["Aval","","Persona, banco o seguro que se compromete a pagar si tú no pagas. En alquileres, una de las garantías posibles."],
+ ["Boleto de compraventa","Argentina","Contrato previo a la escritura donde comprador y vendedor fijan precio, plazos y condiciones."],
+ ["CAT","México","Costo Anual Total: resume en un porcentaje el costo de un crédito, con intereses y comisiones. Sirve para comparar ofertas."],
+ ["Capital","","El dinero que te prestan. Lo que devuelves de capital no es un costo; el interés sí."],
+ ["Catastro","","Registro público que describe cada inmueble y le asigna un valor oficial, usado para calcular impuestos."],
+ ["Codeudor","","Persona que firma junto al inquilino o deudor y responde por la deuda si este no paga. En Chile se pide como codeudor solidario."],
+ ["Comisión inmobiliaria","","Lo que cobra la inmobiliaria o corredor por la operación. Quién la paga depende del país y del acuerdo."],
+ ["Compromiso de compraventa","Uruguay","Contrato previo a la escritura que fija las condiciones de la compra y puede inscribirse para proteger al comprador."],
+ ["Conservador de Bienes Raíces","Chile","Oficina donde se inscriben las propiedades y sus hipotecas. Inscribir la compra es lo que te hace dueño."],
+ ["Costo financiero total (CFT)","Argentina","Porcentaje que incluye la tasa de interés más comisiones, seguros e impuestos del préstamo."],
+ ["Cuota","","Lo que pagas cada mes por el préstamo: una parte es interés y otra es capital."],
+ ["DFL 2","Chile","Régimen de viviendas que cumplen ciertos requisitos y tienen beneficios, como un impuesto de timbres más bajo sobre el crédito."],
+ ["Dividendo","Chile","Nombre que recibe en Chile la cuota mensual del crédito hipotecario."],
+ ["Embargo","","Orden judicial que traba un bien para asegurar el pago de una deuda. Una propiedad embargada no debería comprarse sin resolverlo."],
+ ["Enganche","México","El dinero que pones de tu bolsillo al comprar; el resto lo financia el crédito."],
+ ["Entrada","España","La parte del precio que pagas con tus ahorros. En Chile se llama pie."],
+ ["Escritura","","Documento firmado ante escribano o notario que formaliza la compra. Después se inscribe en el registro."],
+ ["Escribano o notario","","Profesional que da fe pública: revisa los papeles, redacta la escritura y controla que la operación sea válida."],
+ ["Estudio de títulos","","Revisión de la historia legal de la propiedad para confirmar que el vendedor es dueño y que no hay deudas ni problemas."],
+ ["Euríbor","España","Índice al que se atan la mayoría de las hipotecas variables en España. La tasa es Euríbor más un margen."],
+ ["Expensas","Argentina","Gastos del edificio que paga cada unidad: limpieza, ascensor, portería. En Uruguay y Chile, gastos comunes."],
+ ["Fianza","","Dinero que deja el inquilino al empezar el alquiler para cubrir daños o deudas. Se devuelve al final si todo está en orden."],
+ ["Fideicomiso","","Contrato en el que se aporta dinero o un terreno a un patrimonio separado que administra un fiduciario, muy usado para construir edificios en pozo."],
+ ["Gastos comunes","","Lo que paga cada propietario o inquilino por el mantenimiento del edificio o condominio."],
+ ["Hipoteca","","Préstamo para comprar una vivienda en el que la vivienda queda como garantía."],
+ ["Infonavit","México","Instituto que da créditos de vivienda a trabajadores formales del sector privado. Fovissste cumple ese papel para trabajadores del Estado."],
+ ["Interés","","El precio de pedir dinero prestado. Se calcula sobre lo que todavía debes."],
+ ["ISAI","México","Impuesto sobre adquisición de inmuebles. Lo paga quien compra y su tasa cambia según el estado y el municipio."],
+ ["ITP","","Impuesto a la transmisión de inmuebles. En España, Impuesto de Transmisiones Patrimoniales; en Uruguay, Impuesto a las Trasmisiones Patrimoniales."],
+ ["IVA en vivienda nueva","España","En la compra de vivienda nueva se paga IVA en lugar de ITP."],
+ ["Ley 820 de 2003","Colombia","Ley de arrendamiento de vivienda urbana. Entre otras cosas, no permite exigir depósitos en dinero al inquilino."],
+ ["Pie","Chile","El ahorro que pones al comprar; el banco financia el resto."],
+ ["Plusvalía","","Aumento del valor de una propiedad. También el nombre de impuestos que gravan esa ganancia, como la plusvalía municipal en España."],
+ ["Póliza jurídica","México","Servicio que investiga al inquilino y apoya al dueño si hay que reclamar. La suele pagar el inquilino."],
+ ["Preaprobación","","Aviso del banco de cuánto podría prestarte, antes de elegir la vivienda. No es la aprobación final."],
+ ["Registro de la propiedad","","Oficina pública donde se inscriben las compras, hipotecas y embargos, para que valgan frente a todos."],
+ ["Rentabilidad bruta y neta","","La bruta compara lo que cobras de alquiler con el precio. La neta descuenta gastos y comisiones y compara con todo lo invertido."],
+ ["Seguro de caución","","Seguro que reemplaza al garante: la aseguradora le paga al dueño si el inquilino no paga."],
+ ["Seña","","Dinero que se entrega para reservar una vivienda. Revisa en qué casos se pierde o se devuelve."],
+ ["Sistema francés","","Forma de pagar un préstamo con cuotas iguales. Al principio casi todo es interés y al final casi todo es capital."],
+ ["TAE","España","Tasa Anual Equivalente: incluye intereses y comisiones para comparar préstamos con distintas condiciones."],
+ ["Tasa fija y variable","","La fija no cambia durante el préstamo. La variable sigue un índice y la cuota puede subir o bajar."],
+ ["Tasación","","Valuación que hace un profesional para el banco. El banco presta sobre el menor entre la tasación y el precio."],
+ ["UF","Chile","Unidad de Fomento: unidad que se reajusta con la inflación. Precios de viviendas y créditos se expresan en UF."],
+ ["UI","Uruguay","Unidad Indexada: unidad que sube con la inflación. Hay créditos en UI con tasa más baja y cuota que se ajusta."],
+ ["UVA","Argentina","Unidad de Valor Adquisitivo: sube con la inflación. Los créditos UVA tienen tasa baja pero cuota que se ajusta cada mes."],
+ ["UVT","Colombia","Unidad de Valor Tributario: unidad que fija cada año la autoridad tributaria para expresar montos de impuestos."],
+ ["Valor catastral","","Valor oficial de un inmueble para el Estado. Suele ser menor que el precio de mercado y se usa para algunos impuestos."],
+ ["Vivienda única","","Cuando la propiedad será tu única casa. En varios países da beneficios, como exenciones de impuestos."]
+];
+const sinTilde = s=>String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
+const glId = t=>"g-"+sinTilde(t).replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+GLOSARIO.sort((a,b)=>sinTilde(a[0]).localeCompare(sinTilde(b[0])));
+$("glLista").innerHTML = GLOSARIO.map(g=>'<div id="'+glId(g[0])+'" data-t="'+esc(sinTilde(g[0]+" "+g[1]+" "+g[2]))+'"><dt>'+esc(g[0])+(g[1]?'<small>'+esc(g[1])+'</small>':'')+'</dt><dd>'+esc(g[2])+'</dd></div>').join('');
+const letras = [...new Set(GLOSARIO.map(g=>sinTilde(g[0])[0].toUpperCase()))];
+$("glLetras").innerHTML = letras.map(l=>'<a href="#'+glId(GLOSARIO.find(g=>sinTilde(g[0])[0].toUpperCase()===l)[0])+'">'+l+'</a>').join('');
+$("glBuscar").addEventListener("input",()=>{
+  const q = sinTilde($("glBuscar").value.trim()); let n = 0;
+  document.querySelectorAll("#glLista>div").forEach(d=>{const ok = !q || d.dataset.t.includes(q); d.hidden = !ok; if(ok) n++;});
+  $("glVacio").hidden = n>0;
+});
+
+setPais(); calcC(); calcY();
 calcH(); calcR();
 }
 </script>
@@ -606,5 +1157,133 @@ calcH(); calcR();
 <a href="mailto:timoclips.tv@gmail.com">timoclips.tv@gmail.com</a>
 <a href="#aviso">Aviso legal</a>
 </nav></div></div>
+<!-- CHAT: Preguntale a Timo (sin APIs: base de preguntas propia, todo en el navegador) -->
+<button type="button" class="tc-btn" id="tcBtn" aria-expanded="false" aria-controls="tc"><img src="img/P047_Control_como_presentador.webp" alt="" width="44" height="44"><span>Pregúntale a Timo</span></button>
+<section class="tc" id="tc" hidden role="dialog" aria-label="Pregúntale a Timo">
+ <div class="tc-head"><img src="img/P047_Control_como_presentador.webp" alt="" width="40" height="40"><b>Pregúntale a Timo</b><button type="button" id="tcCerrar" aria-label="Cerrar el chat">&times;</button></div>
+ <p class="tc-warn">Información educativa, no es asesoramiento inmobiliario, legal ni financiero.</p>
+ <div class="tc-log" id="tcLog" aria-live="polite"></div>
+ <div class="tc-sug" id="tcSug"></div>
+ <form class="tc-form" id="tcForm" autocomplete="off"><input id="tcIn" type="text" placeholder="Escribe tu pregunta" aria-label="Tu pregunta" maxlength="200"><button type="submit">Enviar</button></form>
+</section>
+<script>
+{
+/*CHAT*/
+const TIMO_QA = [
+ {id:"hola",k:"hola, buenas, buen dia, buenas tardes, buenas noches, que tal, quien eres, quien sos, quien es timo, ayuda, ayudame",r:"Hola, soy Timo. Puedo explicarte hipotecas, alquileres, gastos de compra por país y las palabras del glosario. Escribe tu pregunta o toca una sugerencia de abajo."},
+ {id:"gracias",k:"gracias, genial, perfecto, excelente, chau, adios, listo",r:"De nada. Si quieres ver todo esto explicado en videos cortos, pasa por el canal de Timo.",l:[["Ver el canal","https://www.youtube.com/channel/UCHcISerlF9ULzIUN2ap3bew"]]},
+ {id:"hipoteca",k:"hipoteca, hipotecas, que es una hipoteca, prestamo hipotecario, credito hipotecario, credito para vivienda",r:"Una hipoteca es un préstamo para comprar una vivienda en el que la propia vivienda queda como garantía. Si dejas de pagar, el banco puede ejecutarla para cobrar. La cuota mezcla interés (lo que cuesta el préstamo) y capital (lo que devuelves).",l:[["Guía: qué es una hipoteca","#guia-hipoteca"],["Calculadora de hipoteca","#hipoteca"]]},
+ {id:"cuota",k:"cuota, calcular cuota, cuanto pago, cuanto voy a pagar, cuanto pagaria, mensualidad, simulador, simular",r:"Puedes calcular la cuota en la calculadora de hipoteca: pones el monto, la tasa y el plazo, y te muestra la cuota, el total pagado y cuánto se va en intereses. Ejemplo: 100.000 al 5% a 20 años da una cuota de 659,96.",l:[["Calculadora de hipoteca","#hipoteca"]]},
+ {id:"frances",k:"frances, sistema frances, amortizacion, tabla de amortizacion, cuota fija, cuotas iguales",r:"En el sistema francés pagas la misma cuota todos los meses. Como el interés se calcula sobre lo que todavía debes, al principio casi toda la cuota es interés y al final casi todo es capital. La calculadora te muestra la tabla año por año o mes por mes.",l:[["Ver la tabla de amortización","#hipoteca"]]},
+ {id:"intereses",k:"intereses, interes, pago tanto interes, intereses al principio, casi todo interes, cuanto pago de intereses",r:"El interés de cada mes se calcula sobre la deuda que queda. Al principio debes casi todo, así que el interés es alto; a medida que devuelves capital, el interés baja y más parte de la cuota va a capital. En el gráfico de la calculadora lo ves en rojo (interés) y azul (capital).",l:[["Gráfico capital e interés","#hipoteca"]]},
+ {id:"fija-variable",k:"tasa fija, tasa variable, fija, variable, mixta, tipo fijo, tipo variable",r:"Con tasa fija la cuota no cambia durante el préstamo. Con tasa variable la tasa sigue un índice (en España, el Euríbor) más un margen, y la cuota puede subir o bajar. La fija da tranquilidad; la variable puede salir más barata o más cara según cómo se mueva el índice.",l:[["Guía: qué es una hipoteca","#guia-hipoteca"]]},
+ {id:"euribor",k:"euribor",r:"El Euríbor es el índice al que se atan la mayoría de las hipotecas variables en España. Según El Español, el Euríbor a 12 meses cerró noviembre de 2026 en 3,314%. Lo tienes con su fuente en la sección de datos.",l:[["Datos de vivienda","#datos"],["Glosario","#glosario"]]},
+ {id:"tae",k:"tae, cft, costo financiero total, cat, costo anual total, comparar prestamos, comparar bancos, comparar hipotecas",r:"Para comparar préstamos no mires solo la tasa ni la cuota: mira el costo total. En España se llama TAE, en Argentina costo financiero total (CFT) y en México CAT. Incluyen intereses y comisiones, así que permiten comparar ofertas distintas.",l:[["Glosario","#glosario"]]},
+ {id:"uva",k:"uva, uvas, credito uva, creditos uva, unidad de valor adquisitivo",r:"La UVA es una unidad argentina que sube con la inflación. En un crédito UVA debes una cantidad fija de UVAs: la tasa es baja, pero la cuota en pesos sube cada mes con la inflación. Funciona bien si tu sueldo sube al mismo ritmo.",l:[["Calculadora en modo UI / UVA","#hipoteca"],["Guía de hipotecas","#guia-hipoteca"]]},
+ {id:"ui",k:"ui, unidad indexada, unidades indexadas, credito en ui",r:"La UI (Unidad Indexada) es la unidad uruguaya que sube con la inflación. Los créditos en UI tienen una tasa más baja que en pesos, pero la cuota en pesos sube con la inflación. En la calculadora de hipoteca puedes simularlo en el modo UI / UVA.",l:[["Calculadora en modo UI / UVA","#hipoteca"]]},
+ {id:"uf",k:"uf, unidad de fomento",r:"La UF (Unidad de Fomento) es la unidad chilena que se reajusta con la inflación. Los precios de las viviendas y los créditos hipotecarios en Chile se suelen expresar en UF.",l:[["Glosario","#glosario"]]},
+ {id:"inflacion",k:"inflacion, indexado, indexada, ajusta por inflacion, sube con la inflacion, cuota que sube",r:"En un préstamo indexado (UI, UVA o UF) la deuda se mide en una unidad que sube con la inflación. La tasa es más baja, pero la cuota en moneda va subiendo. Si tu sueldo sube igual que la inflación, el peso de la cuota no cambia; si sube menos, pesa cada vez más.",l:[["Simular en la calculadora","#hipoteca"]]},
+ {id:"capacidad",k:"cuanto puedo pedir, cuanto me prestan, cuanto me pueden prestar, me alcanza, mi sueldo, mi salario, segun mi sueldo, segun mis ingresos, capacidad de pago, que casa puedo comprar",r:"Los bancos miran qué parte de tu ingreso se llevaría la cuota. En la calculadora pones tu ingreso neto y tus otras deudas, y te muestra la cuota máxima, el préstamo y el precio de vivienda que corresponden.",l:[["Calculadora: cuánto me pueden prestar","#calc-capacidad"]]},
+ {id:"porcentaje",k:"porcentaje del sueldo, porcentaje de ingresos, que parte del sueldo, cuanto del sueldo, esfuerzo, ratio, 30%, 35%, maximo de la cuota",r:"En España la referencia es que las cuotas no pasen del 30% al 35% de los ingresos netos (Onda Vasca y Consumer, citando al Banco de España). En Chile, BCI habla de un dividendo de hasta 25% a 30% del ingreso. Las fuentes están junto a la calculadora.",l:[["Calculadora y fuentes","#calc-capacidad"]]},
+ {id:"entrada",k:"entrada, pie, enganche, ahorro, ahorrar, ahorros, ahorro inicial, cuanto tengo que ahorrar, anticipo, ahorro previo",r:"Casi ningún banco financia el 100%. En España suelen financiar hasta el 80% del valor (Consumer) y en Chile el pie suele ser al menos un 20% (BCI). Además de la entrada necesitas dinero para los gastos de compra. La calculadora de gastos suma las dos cosas.",l:[["Calculadora de gastos de compra","#calc-gastos"],["Cuánto me pueden prestar","#calc-capacidad"]]},
+ {id:"gastos",k:"gastos de compra, gastos de escrituracion, costos de comprar, cuanto cuesta comprar, gastos al comprar, gastos de comprar, impuestos de compra",r:"Al comprar pagas, además del precio, impuestos, escribano o notario, registro y a veces comisión inmobiliaria. Cambian mucho según el país. En la sección de gastos por país tienes cada caso con su fuente, y la calculadora te da el total.",l:[["Gastos por país","#gastos-compra"],["Calculadora de gastos","#calc-gastos"]]},
+ {id:"alquilar",k:"alquilar, alquiler, primer alquiler, requisitos para alquilar, que piden para alquilar, que necesito para alquilar, arrendar, arriendo, rentar, inquilino",r:"Para alquilar suelen pedirte una garantía (garante, seguro o fondo público), un depósito o fianza y comprobantes de ingresos. Lo que se puede pedir cambia según el país: en la sección de requisitos tienes los seis países con sus fuentes.",l:[["Requisitos para alquilar","#requisitos-alquiler"],["Guía: antes de alquilar","#guia-alquilar"]]},
+ {id:"garantia",k:"garantia, garante, aval, avalista, fiador, codeudor, seguro de caucion, poliza, seguro de alquiler, sin garante",r:"La garantía protege al dueño si no pagas. Puede ser una persona (garante, aval o codeudor), un seguro de caución o póliza, o un fondo público como el de Uruguay. Compara su costo, porque se suma al alquiler.",l:[["Requisitos para alquilar","#requisitos-alquiler"],["Glosario","#glosario"]]},
+ {id:"deposito",k:"deposito, fianza, mes de garantia, devolucion del deposito, devolver el deposito, me devuelven",r:"El depósito o fianza cubre daños o deudas al terminar el alquiler. Para que te lo devuelvan completo, saca fotos con fecha al entrar y anota el estado en un inventario. Cada país tiene sus reglas: en España, por ejemplo, la fianza legal es un mes; en Colombia los depósitos no están permitidos.",l:[["Requisitos para alquilar","#requisitos-alquiler"]]},
+ {id:"ingresos-alquiler",k:"cuanto tengo que ganar, ingresos para alquilar, tres veces, 3 veces, sueldo para alquilar, recibo de sueldo",r:"Es común que pidan ingresos de unas tres veces el alquiler; así lo describe 24horas para Chile. En Uruguay, el Fondo de Garantía del MVOT pide ingresos formales de 15 a 100 UR. Revisa los requisitos de tu país.",l:[["Requisitos para alquilar","#requisitos-alquiler"]]},
+ {id:"estafa",k:"estafa, estafas, fraude, me quieren estafar, es confiable, pagar sin ver, reserva sin ver, adelanto sin ver",r:"Nunca pagues sin ver la vivienda y sin confirmar que quien la ofrece es el dueño o una inmobiliaria real. Las estafas con fotos copiadas son comunes. Paga siempre con transferencia o recibo firmado.",l:[["Guía: antes de alquilar","#guia-alquilar"],["Errores comunes","#errores"]]},
+ {id:"contrato",k:"contrato, leer un contrato, leer el contrato, clausulas, clausula, firmar contrato, que mirar en el contrato",r:"Antes de firmar revisa partes, inmueble, plazo, precio y ajuste, quién paga cada gasto, garantía y depósito, y qué pasa si alguien no cumple. En una reserva de compra, fíjate sobre todo en la seña y en qué pasa si el banco no aprueba el crédito.",l:[["Cómo leer un contrato","#contrato"]]},
+ {id:"ajuste",k:"ajuste, aumento, reajuste, actualizacion, sube el alquiler, cuanto sube, indice de ajuste, indice",r:"Cada país tiene su regla de ajuste. En Uruguay muchos contratos se reajustan con el índice de la Caja Notarial. En España, un decreto limita al 2% la suba anual sin acuerdo hasta fines de 2027. Revisa siempre la cláusula de ajuste del contrato.",l:[["Guía: antes de alquilar","#guia-alquilar"]]},
+ {id:"tope-es",k:"tope del 2%, tope 2, prorroga, decreto, limite del alquiler, prorroga de dos anos",r:"Según Infobae (04/12/2026), en España el decreto convalidado en noviembre permite a los inquilinos al día pedir hasta dos años más de contrato y limita al 2% la suba anual sin acuerdo hasta fines de 2027.",l:[["Noticias","#noticias"],["Requisitos para alquilar","#requisitos-alquiler"]]},
+ {id:"visita",k:"visitar, visita, checklist, lista, que mirar, que revisar, revisar una casa, humedad, inspeccion, ver un departamento",r:"Tengo una checklist de 20 puntos para usar en la visita: humedad, instalaciones, ruido, gastos comunes, papeles y más. Puedes marcarla desde el celular y queda guardada en tu dispositivo.",l:[["Checklist de visita","#checklist"]]},
+ {id:"errores",k:"errores, error, equivocar, equivocarse, consejos, consejo, tips, que no hacer",r:"Los errores más comunes al comprar: mirar solo la cuota, olvidar los gastos de compra y quedarse sin colchón. Al alquilar: pagar sin ver, no leer el ajuste y no dejar constancia del estado al entrar.",l:[["Errores comunes","#errores"]]},
+ {id:"airbnb",k:"airbnb, temporario, alquiler temporario, alquiler turistico, turistico, booking, por noches, por noche, temporada",r:"Para alquiler por noches usa la calculadora de rentabilidad en modo Por noches: pones el precio por noche, la ocupación, la comisión de la plataforma o administrador y los gastos. Antes, confirma que tu ciudad lo permita. Timo tiene un video sobre cómo funciona Airbnb.",l:[["Calculadora en modo Por noches","#calc-rentabilidad"],["Video: cómo funciona Airbnb","https://www.youtube.com/shorts/JQuF70wEGu8"]]},
+ {id:"rentabilidad",k:"rentabilidad, rentable, invertir, inversion, inversor, rendimiento, retorno, cuanto rinde, comprar para alquilar, cap rate",r:"Para saber cuánto rinde una propiedad en alquiler, divide lo que te queda por año (alquiler menos comisiones y gastos) por todo lo invertido (precio más gastos de compra). La calculadora de rentabilidad hace la cuenta y te dice en cuántos años recuperas la inversión.",l:[["Calculadora de rentabilidad","#calc-rentabilidad"]]},
+ {id:"alquilar-comprar",k:"alquilar o comprar, comprar o alquilar, conviene comprar, conviene alquilar, rentar o comprar, arrendar o comprar, que conviene",r:"Depende de los números: precio, alquiler, tasa, cuánto suben las cosas y cuánto rinde tu ahorro. La calculadora compara cuánto patrimonio tendrías en cada caso, invirtiendo la diferencia de quien paga menos cada mes.",l:[["Calculadora: alquilar o comprar","#alquilar-o-comprar"]]},
+ {id:"fideicomiso",k:"fideicomiso, fideicomisos, pozo, en pozo, desde el pozo, preventa, fiduciario, fiduciante",r:"Comprar en pozo es comprar antes de que el edificio exista. El fideicomiso ordena ese negocio: los aportes quedan en un patrimonio separado que administra un fiduciario. Suele ser más barato, pero hay riesgo de demoras y aumentos de costos.",l:[["Guía: fideicomiso en pozo","#guia-fideicomiso"]]},
+ {id:"comprar",k:"como comprar, pasos para comprar, comprar casa, comprar una casa, comprar vivienda, primera vivienda, comprar departamento, quiero comprar",r:"Los pasos básicos: hacer tus números, juntar la entrada y los gastos, pedir preaprobación y comparar bancos, buscar y visitar, revisar los papeles con un profesional, firmar la reserva con condiciones claras y escriturar.",l:[["Guía: comprar paso a paso","#guia-comprar"],["Checklist de visita","#checklist"]]},
+ {id:"escribano",k:"escribano, escribana, notario, notaria, escribania, honorarios del escribano, quien elige el escribano",r:"El escribano o notario da fe pública: revisa los papeles, redacta la escritura y controla que la compra sea válida. Sus honorarios cambian por país: por ejemplo, en Uruguay rondan el 3% (InfoCasas) y en España la notaría cuesta entre 600 y 1.000 euros (Comunidad de Madrid).",l:[["Gastos de compra por país","#gastos-compra"]]},
+ {id:"escritura",k:"escritura, escrituras, escriturar, escrituracion, titulo de propiedad, titulos",r:"La escritura es el documento firmado ante escribano o notario que formaliza la compra. Después se inscribe en el registro de la propiedad para que valga frente a todos. Antes conviene un estudio de títulos.",l:[["Glosario","#glosario"],["Gastos de compra","#gastos-compra"]]},
+ {id:"sena",k:"sena, reserva, arras, boleto, compromiso de compraventa, promesa de compraventa, reservar",r:"La seña, reserva o arras es el dinero que entregas para asegurar la compra. El documento debe decir en qué casos se pierde o se devuelve, y qué pasa si el banco no aprueba el crédito. En Argentina se firma un boleto y en Uruguay un compromiso de compraventa.",l:[["Cómo leer un contrato","#contrato"]]},
+ {id:"tasacion",k:"tasacion, tasar, tasador, avaluo, valuacion, cuanto vale mi casa",r:"La tasación es la valuación que hace un profesional para el banco. En España, Consumer explica que el banco presta sobre el menor valor entre la tasación y el precio de compra. Normalmente la pagas tú.",l:[["Glosario","#glosario"]]},
+ {id:"comision",k:"comision, comision inmobiliaria, inmobiliaria, corredor, corredora, agente inmobiliario, honorarios inmobiliaria",r:"La comisión inmobiliaria la cobra quien intermedia en la venta o el alquiler. Quién la paga depende del país: en Uruguay es 3% más IVA (InfoCasas) y en España, en principio, la asume quien vende (Consumer).",l:[["Gastos de compra por país","#gastos-compra"]]},
+ {id:"glosario",k:"glosario, diccionario, definicion, definiciones, terminos, vocabulario",r:"El glosario tiene más de 50 palabras del mundo inmobiliario, de amortización a vivienda única, con el país donde se usa cada una. Tiene un buscador.",l:[["Glosario A-Z","#glosario"]]},
+ {id:"noticias",k:"noticias, noticia, novedades, actualidad, ultimas noticias, que paso",r:"En la sección de noticias hay resúmenes propios de lo último del mercado inmobiliario en Uruguay, Argentina, España, México, Chile y Colombia, cada uno con el link a la nota original.",l:[["Noticias","#noticias"]]},
+ {id:"precios",k:"precio, precios, metro cuadrado, m2, cuanto vale, cuanto cuesta un departamento, mercado, precio de la vivienda",r:"En la sección de datos tienes precios y alquileres de varios países con su fuente: por ejemplo, el metro cuadrado por barrio en Buenos Aires o la suba del precio de la vivienda en España.",l:[["Datos de vivienda","#datos"]]},
+ {id:"videos",k:"video, videos, youtube, canal, suscribir, suscribirme, shorts, ver videos",r:"Timo sube videos cortos y animados sobre el negocio de la vivienda: hipotecas, Airbnb, ciudades y más. Suscríbete para no perderte ninguno.",l:[["Ver los videos","#videos"],["Ir al canal","https://www.youtube.com/channel/UCHcISerlF9ULzIUN2ap3bew"]]},
+ {id:"contacto",k:"contacto, contactar, mail, correo, email, escribir, consulta personal, hablar con alguien, sugerencia",r:"Puedes escribir a timoclips.tv@gmail.com con tu pregunta o tu idea para un video. No damos asesoramiento personal, pero las preguntas frecuentes se convierten en videos.",l:[["Escribir un mail","mailto:timoclips.tv@gmail.com"]]},
+ {id:"asesor",k:"asesor, asesoramiento, me recomiendas, que me recomiendas, que hago, deberia comprar, abogado, ayuda legal, conviene en mi caso",r:"No puedo darte asesoramiento: todo lo de esta web es educativo. Para tu caso concreto consulta con un escribano, notario, abogado, asesor financiero o tu banco. Las calculadoras te ayudan a llegar con los números claros.",l:[["Aviso legal","#aviso"]]},
+ {id:"infonavit",k:"infonavit, fovissste, credito infonavit",r:"Infonavit da créditos de vivienda a trabajadores formales del sector privado en México y Fovissste a trabajadores del Estado. Según Expansión, sus esquemas pueden reducir parte de los gastos notariales. En Noticias hay una nota reciente sobre las viviendas que colocó Infonavit.",l:[["Noticias","#noticias"],["Gastos en México","#gastos-compra"]]},
+ {id:"iva-cl",k:"iva, exencion de iva, sin iva, iva vivienda nueva, ley 21850",r:"En Chile, desde el 1 de diciembre de 2026 la primera venta de viviendas nuevas con recepción municipal antes del 17 de octubre de 2026 no paga IVA, hasta el 30 de noviembre de 2027 (Ley 21.850). En España, en cambio, la vivienda nueva paga IVA del 10%.",l:[["Noticias","#noticias"],["Gastos por país","#gastos-compra"]]},
+ {id:"anses",k:"anses, fgs, subasta, licitacion, creditos hipotecarios argentina, fondos de la anses",r:"En Argentina el Banco Central subasta fondos de la ANSES para que los bancos den hipotecas de primera vivienda, con tasas entre UVA más 4,5% y UVA más 7,5%. Los detalles y fuentes están en Noticias.",l:[["Noticias","#noticias"]]},
+ {id:"bhu",k:"bhu, mvot, anv, primera vivienda uruguay, subsidio, credito primera vivienda, subsidio a la cuota",r:"En Uruguay, el MVOT y el BHU abrieron en 2026 un crédito en UI para primera vivienda que financia hasta el 95% a 25 años, con subsidio a la cuota según el ingreso del hogar (Código Público, 15/10/2026).",l:[["Guía: comprar paso a paso","#guia-comprar"]]},
+ {id:"seguros",k:"seguro, seguros, seguro de vida, seguro de incendio, seguro de hogar, seguros obligatorios",r:"Las hipotecas suelen exigir seguros, como el de vida o el de incendio. Pregunta cuáles son obligatorios y cuánto cuestan, porque suben el costo real del préstamo. La calculadora de esta web no los incluye.",l:[["Guía de hipotecas","#guia-hipoteca"]]},
+ {id:"adelantar",k:"adelantar, adelanto, adelantar cuotas, amortizar anticipadamente, cancelar antes, prepago, pagar antes, pagar de mas",r:"Adelantar pagos baja el capital y por eso ahorra intereses, sobre todo en los primeros años. Antes de hacerlo revisa si tu contrato cobra comisión o penalización por cancelar antes.",l:[["Guía de hipotecas","#guia-hipoteca"],["Calculadora de hipoteca","#hipoteca"]]},
+ {id:"plazo",k:"plazo, cuantos anos, a cuantos anos, 20 o 30 anos, plazo mas largo, plazo corto",r:"Un plazo más largo baja la cuota, pero pagas más intereses en total. Prueba en la calculadora de hipoteca el mismo préstamo a 20 y a 30 años y compara el total de intereses.",l:[["Calculadora de hipoteca","#hipoteca"]]},
+ {id:"expensas",k:"expensas, gastos comunes, gastos de comunidad, comunidad, cuota de mantenimiento, administracion del edificio",r:"Las expensas o gastos comunes pagan el mantenimiento del edificio: limpieza, ascensor, portería. Pregunta el monto y qué incluyen antes de comprar o alquilar, y si hay obras grandes votadas.",l:[["Checklist de visita","#checklist"]]},
+ {id:"impuesto-anual",k:"impuesto anual, contribucion inmobiliaria, ibi, predial, impuesto inmobiliario, abl, impuesto de la casa",r:"Cada país cobra un impuesto anual a la propiedad (contribución, IBI, predial, ABL, entre otros). Súmalo a tus gastos de dueño. En la calculadora de alquilar o comprar va en Gastos del dueño, y en la de rentabilidad en Gastos fijos.",l:[["Alquilar o comprar","#alquilar-o-comprar"],["Rentabilidad","#calc-rentabilidad"]]},
+ {id:"plusvalia",k:"plusvalia, ganancia al vender, vender mi casa, impuesto al vender, vender",r:"La plusvalía es lo que aumenta el valor de una propiedad. Algunos impuestos gravan esa ganancia al vender: por ejemplo, en España la plusvalía municipal corresponde a quien vende (Comunidad de Madrid). Consulta las reglas de tu país.",l:[["Gastos por país","#gastos-compra"]]},
+ {id:"desalojo",k:"desalojo, desalojar, devuelveme mi casa, no paga, inquilino no paga, moroso, morosidad",r:"En Chile, la ley Devuélveme mi casa creó un juicio rápido: si el arrendatario no paga ni se opone en 10 días, se ordena el pago y el desalojo (BioBioChile). En otros países los plazos cambian; consulta con un abogado.",l:[["Requisitos para alquilar","#requisitos-alquiler"]]},
+ {id:"historial",k:"dicom, buro, buro de credito, clearing, veraz, historial crediticio, deudas, mal historial",r:"Bancos, dueños y aseguradoras revisan tu historial de deudas antes de prestarte o alquilarte. Tener las deudas al día y pocas cuotas pendientes mejora tus chances y lo que te pueden prestar.",l:[["Cuánto me pueden prestar","#calc-capacidad"]]},
+ {id:"paises",k:"comparar paises, comparativa, que pais, diferencia entre paises, en que pais, todos los paises",r:"Para comparar países mira las secciones de gastos de compra y requisitos para alquilar: tienen Uruguay, Argentina, España, México, Chile y Colombia lado a lado, cada uno con su fuente.",l:[["Gastos por país","#gastos-compra"],["Requisitos para alquilar","#requisitos-alquiler"]]},
+ {id:"nueva-usada",k:"vivienda nueva, nueva, usada, segunda mano, a estrenar, obra nueva",r:"En España la vivienda usada paga ITP y la nueva paga IVA del 10% más AJD. En la calculadora de gastos puedes elegir España usada o nueva. Al comprar nueva, revisa también los plazos de entrega y la garantía de la obra.",l:[["Calculadora de gastos","#calc-gastos"]]},
+ {id:"preaprobacion",k:"preaprobacion, preaprobado, preaprobada, precalificacion, me aprueban",r:"La preaprobación es un aviso del banco de cuánto podría prestarte antes de que elijas la vivienda. No es la aprobación final, pero te dice qué buscar. Pide varias para comparar el costo total.",l:[["Guía: comprar paso a paso","#guia-comprar"]]},
+ {id:"gastos-uy",c:"uruguay, uruguayo, uruguaya, montevideo, punta del este",k:"itp, escriturar, escribano, comprar, compra, gastos, impuestos",r:"En Uruguay el ITP es 2% para quien compra y 2% para quien vende, sobre el valor de Catastro (IMPO). Según InfoCasas, el escribano cobra alrededor del 3% más 0,5% de timbres y registro, y la inmobiliaria 3% más IVA.",l:[["Gastos de compra por país","#gastos-compra"],["Calculadora con Uruguay","#calc-gastos"]]},
+ {id:"gastos-ar",c:"argentina, argentino, argentina, buenos aires, caba, cordoba, rosario",k:"sellos, escriturar, escribano, comprar, compra, gastos",r:"Según especialistas citados por iProfesional (31/05/2026), en CABA los gastos de quien compra suman entre 5% y 8% del precio, y en provincia de Buenos Aires entre 8% y 12%. Con hipoteca se suma entre 1,5% y 3%. La vivienda única puede estar exenta de sellos.",l:[["Gastos de compra por país","#gastos-compra"],["Calculadora con Argentina","#calc-gastos"]]},
+ {id:"gastos-es",c:"espana, espanol, espanola, madrid, barcelona, valencia, sevilla",k:"itp, notaria, notario, escriturar, comprar, compra, gastos, piso",r:"En España, la vivienda usada paga ITP (entre 4% y 10% según la comunidad) y la nueva paga IVA del 10% más AJD. La notaría ronda 600 a 1.000 euros y el registro 400 a 700 euros (Comunidad de Madrid). Los gastos de la hipoteca los paga el banco, salvo la tasación.",l:[["Gastos de compra por país","#gastos-compra"],["Calculadora con España","#calc-gastos"]]},
+ {id:"gastos-mx",c:"mexico, mexicano, cdmx, guadalajara, monterrey",k:"isai, notario, escriturar, escrituracion, comprar, compra, gastos",r:"En México los gastos de escrituración suelen ser entre 4% y 7% del valor de la vivienda (Expansión, 21/07/2026). El ISAI es el gasto más grande y su tasa cambia de un estado a otro. Con crédito, parte de los gastos puede incluirse en el financiamiento.",l:[["Gastos de compra por país","#gastos-compra"],["Calculadora con México","#calc-gastos"]]},
+ {id:"gastos-cl",c:"chile, chileno, santiago, valparaiso",k:"timbres, estampillas, conservador, notaria, comprar, compra, gastos, gastos operacionales",r:"En Chile el impuesto de timbres se paga sobre el crédito: 0,8%, o 0,2% en viviendas DFL 2 (Diario Financiero, 2021). La inscripción en el Conservador cuesta aproximadamente el 1% (CMF). También pagas tasación, estudio de títulos y notaría.",l:[["Gastos de compra por país","#gastos-compra"],["Calculadora con Chile","#calc-gastos"]]},
+ {id:"gastos-co",c:"colombia, colombiano, bogota, medellin, cali",k:"beneficencia, boleta, notaria, escriturar, comprar, compra, gastos",r:"En Colombia el impuesto de registro va de 0,5% a 1% según el departamento y lo paga el comprador; los derechos notariales son 3 por mil, normalmente mitad y mitad; y los derechos de registro van de 7,55 a 11,04 por mil (CMS, datos de 2023).",l:[["Gastos de compra por país","#gastos-compra"],["Calculadora con Colombia","#calc-gastos"]]},
+ {id:"alq-uy",c:"uruguay, uruguayo, uruguaya, montevideo, punta del este",k:"alquilar, alquiler, garantia, fondo de garantia, mvot, cgn, anda, inquilino",r:"En Uruguay existe el Fondo de Garantía de Alquiler del MVOT para hogares con ingresos formales de 15 a 100 UR, que cubre alquileres de hasta 18 UR. Inquilino y propietario pagan cada uno 3% del alquiler por mes a la Contaduría General de la Nación.",l:[["Requisitos para alquilar","#requisitos-alquiler"]]},
+ {id:"alq-ar",c:"argentina, argentino, argentina, buenos aires, caba, cordoba, rosario",k:"alquilar, alquiler, garantia, deposito, seguro de caucion, garantia propietaria, inquilino",r:"Un ejemplo de iProfesional (19/06/2026): para un alquiler de $700.000 en CABA, la entrada fue de unos $3.000.000 entre dos meses de depósito, un mes adelantado y un seguro de caución del 5% del contrato. Con garantía propietaria baja a unos $2.100.000.",l:[["Requisitos para alquilar","#requisitos-alquiler"]]},
+ {id:"alq-es",c:"espana, espanol, espanola, madrid, barcelona, valencia, sevilla",k:"alquilar, alquiler, fianza, garantia adicional, piso, inquilino",r:"En España la fianza legal es un mes de renta y la garantía adicional no puede pasar de dos meses más (OCU y El Español). Al terminar, el propietario tiene un mes para devolver la fianza.",l:[["Requisitos para alquilar","#requisitos-alquiler"]]},
+ {id:"alq-mx",c:"mexico, mexicano, cdmx, guadalajara, monterrey",k:"rentar, renta, aval, fiador, poliza juridica, deposito, departamento, inquilino",r:"En México el depósito suele ser un mes de renta. La póliza jurídica cuesta entre 30% y 50% de una renta mensual y la paga el inquilino. El aval con inmueble es cada vez más difícil de conseguir (Expansión).",l:[["Requisitos para alquilar","#requisitos-alquiler"]]},
+ {id:"alq-cl",c:"chile, chileno, santiago, valparaiso",k:"arrendar, arriendo, codeudor, aval, mes de garantia, renta, inquilino, arrendatario",r:"En Chile por lo general piden ganar al menos tres veces el valor del arriendo y muchas veces un codeudor solidario (24horas). La ley Devuélveme mi casa creó un juicio rápido de cobro para arriendos impagos.",l:[["Requisitos para alquilar","#requisitos-alquiler"]]},
+ {id:"alq-co",c:"colombia, colombiano, bogota, medellin, cali",k:"arrendar, arriendo, deposito, codeudor, poliza, ley 820, inquilino, arrendatario",r:"En Colombia la Ley 820 de 2003 no permite exigir depósitos en dinero para garantizar el arriendo de vivienda (Portafolio). En su lugar se usan pólizas o seguros de arrendamiento. Si te cobraron un depósito, puedes quejarte ante la alcaldía.",l:[["Requisitos para alquilar","#requisitos-alquiler"]]}
+];
+const STOP = new Set("a al algo como con cual cuales cuando de del el en es esta este eso hay la las le lo los me mi mis o para pero por que quiero saber se sobre su sus te tu un una uno unos y yo".split(" "));
+function normalizar(s){ return " "+String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9%]+/g," ").trim()+" "; }
+function palabras(s){ return normalizar(s).trim().split(" ").filter(w=>w && !STOP.has(w)); }
+function lev(a,b){ if (Math.abs(a.length-b.length)>1) return 2; const d=[...Array(b.length+1).keys()];
+  for (let i=1;i<=a.length;i++){ let prev=d[0]; d[0]=i; for (let j=1;j<=b.length;j++){ const t=d[j]; d[j]=Math.min(d[j]+1,d[j-1]+1,prev+(a[i-1]===b[j-1]?0:1)); prev=t; } } return d[b.length]; }
+function parecida(w,k){ if (w===k) return true; if (k.length>=5 && w.length>=5){ if (Math.abs(w.length-k.length)<=3 && (w.startsWith(k.slice(0,Math.max(6,k.length-2))) || k.startsWith(w.slice(0,Math.max(6,w.length-2))))) return true; return lev(w,k)<=1; } return false; }
+function puntaje(q,e){
+  const t = normalizar(q), ws = palabras(q), usadas = new Set(); let p = 0;
+  const mira = lista=>{ let n = 0; for (const raw of lista.split(",")){ const k = normalizar(raw).trim(); if (!k) continue;
+    if (k.includes(" ")) { if (t.includes(" "+k+" ")) n += 2; }
+    else ws.forEach((w,i)=>{ if (!usadas.has(i) && parecida(w,k)){ usadas.add(i); n += 1; } }); } return n; };
+  if (e.c){ if (!mira(e.c)) return 0; const n = mira(e.k); return n ? n+2.5 : 0; }
+  return mira(e.k);
+}
+function responder(q,kb){
+  kb = kb||TIMO_QA; if (!palabras(q).length) return null;
+  let mejor = null, max = 0;
+  for (const e of kb){ const p = puntaje(q,e); if (p>max){ max=p; mejor=e; } }
+  return max>=1 ? mejor : null;
+}
+/*ENDCHAT*/
+const $ = id=>document.getElementById(id);
+const esc = s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const SUGERENCIAS = ["¿Qué es una hipoteca?","¿Cuánto me pueden prestar?","Gastos de compra en Uruguay","¿Qué piden para alquilar en España?","¿Qué es la UVA?","¿Conviene alquilar o comprar?","Rentabilidad de un Airbnb","Checklist para visitar"];
+const NO_SE = {r:"Todavía no sé responder eso. Puedes escribir a timoclips.tv@gmail.com con tu pregunta (las más repetidas se convierten en videos) o ver el canal de Timo. Mientras tanto, prueba con una de las sugerencias.",l:[["Escribir un mail","mailto:timoclips.tv@gmail.com"],["Ver el canal","https://www.youtube.com/channel/UCHcISerlF9ULzIUN2ap3bew"]]};
+const log = $("tcLog");
+function enlace(x){ const ext = /^https?:/.test(x[1]); return '<a href="'+esc(x[1])+'"'+(ext?' target="_blank" rel="noopener"':'')+'>'+esc(x[0])+'</a>'; }
+function msg(html,quien){ const d=document.createElement("div"); d.className="tc-msg "+quien; d.innerHTML=html; log.appendChild(d); log.scrollTop=log.scrollHeight; }
+function bot(e){ msg('<p>'+esc(e.r)+'</p>'+(e.l&&e.l.length?'<div class="tc-links">'+e.l.map(enlace).join('')+'</div>':''),"bot"); }
+function sugerir(excluir){ const pool = SUGERENCIAS.filter(s=>s!==excluir).sort(()=>Math.random()-.5).slice(0,4);
+  $("tcSug").innerHTML = pool.map(s=>'<button type="button">'+esc(s)+'</button>').join(''); }
+function preguntar(q){ q = q.trim(); if (!q) return; msg('<p>'+esc(q)+'</p>',"me"); bot(responder(q)||NO_SE); sugerir(q); }
+$("tcSug").addEventListener("click",e=>{ if (e.target.tagName==="BUTTON") preguntar(e.target.textContent); });
+$("tcForm").addEventListener("submit",e=>{ e.preventDefault(); preguntar($("tcIn").value); $("tcIn").value=""; });
+log.addEventListener("click",e=>{ const a=e.target.closest("a"); if (a && a.getAttribute("href").startsWith("#") && matchMedia("(max-width:600px)").matches) cerrar(); });
+let iniciado = false;
+function abrir(){ $("tc").hidden=false; $("tcBtn").setAttribute("aria-expanded","true");
+  if (!iniciado){ iniciado=true; bot(TIMO_QA[0]); sugerir(); } $("tcIn").focus(); }
+function cerrar(){ $("tc").hidden=true; $("tcBtn").setAttribute("aria-expanded","false"); $("tcBtn").focus(); }
+$("tcBtn").addEventListener("click",abrir);
+$("tcCerrar").addEventListener("click",cerrar);
+document.addEventListener("keydown",e=>{ if (e.key==="Escape" && !$("tc").hidden) cerrar(); });
+}
+</script>
 </body>
 </html>
