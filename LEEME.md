@@ -6,6 +6,7 @@ Todo está en un solo archivo, `index.html` (HTML, CSS y JS, sin servidor ni API
 
 ## Qué tiene
 
+- Sección "Los videos de Timo" (#videos) con las miniaturas de los últimos videos, del más nuevo al más viejo.
 - Inicio con botones "Ver el canal en YouTube" y "Suscribite".
 - Calculadora de hipoteca: sistema francés (cuota, total pagado, intereses, tabla por año o mes, gráfico capital vs. interés) y modo en UI/UVA.
 - Calculadora "¿Alquilar o comprar?" con supuestos editables.
@@ -39,6 +40,14 @@ Para actualizar la web: cambiar los archivos en `timo-web` (desde github.com: ab
 7. Guardá y subilo a `timo-web` (GitHub Pages se actualiza solo).
 
 O más fácil: pedíselo a Claude en un chat ("actualizá las noticias de la web de Timo").
+
+## Cómo sumar un video nuevo
+
+1. Miniatura: `thumbnail.jpg` del video pasada a .webp de 201x360 (short) o 640x357 (largo), en `img/videos/[tema].webp`.
+2. En `index.html`, dentro de `<div class="vids">`, copiá una tarjeta `<a class="vid" ...>` y ponela primera.
+3. El link va al video (`https://youtu.be/...`) si ya es público; si no, al canal (`.../shorts`).
+4. Pasá la etiqueta "Nuevo" (`tag new`) a la tarjeta nueva y sacásela a la anterior. Dejá entre 5 y 8 tarjetas.
+5. Los videos largos llevan `class="vid wide"`.
 
 ## Probar las cuentas
 
